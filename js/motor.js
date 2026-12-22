@@ -81,24 +81,42 @@
     for (var i = 0; i < L.length; i++) { if (!fazer(L[i])) continue; s = -calma(-z, -a); voltar(); if (s >= z) return z; if (s > a) a = s; } return a;
   }
   function buscar(p, a, z, n, pv, pri) {
-    if (p <= 0) return calma(a, z); nos++; if (!(nos & 1023) && Date.now() > fimT) parar = true; if (parar) return 0; if (n && meio >= 100) return 0;
+    var xq = xeque(); if (xq && n < 9) p++; /* em xeque, olha um lance a mais */ if (p <= 0) return calma(a, z); nos++; if (!(nos & 1023) && Date.now() > fimT) parar = true; if (parar) return 0; if (n && meio >= 100) return 0;
     var L = ordenar(gerar(), pri), ha = false, s, f;
     for (var i = 0; i < L.length; i++) {
       if (!fazer(L[i])) continue; ha = true; calor[L[i] >> 7 & 127]++; f = []; s = -buscar(p - 1, -z, -a, n + 1, f); voltar(); if (parar) return 0;
       if (s > a) { a = s; pv.length = 0; pv.push(L[i]); Array.prototype.push.apply(pv, f); if (a >= z) return z; }
     }
-    if (!ha) return xeque() ? n - 30000 : 0; return a;
+    if (!ha) return xq ? n - 30000 : 0; return a;
   }
   function pensar(f, prof, dama) {
     fen(f); VAL[5] = dama || 900; nos = 0; calor = new Float64Array(128); parar = false; var t = Date.now(), r = null; fimT = t + 2500;
     for (var p = 1; p <= prof; p++) { var pv = [], s = buscar(p, -1e5, 1e5, 0, pv, r && r.pv[0]); if (parar) break; if (pv.length) r = { lance: pv[0], pv: pv, nota: s * vez, prof: p }; if (Math.abs(s) > 29000) break; }
     if (!r) r = { lance: legais()[0], pv: [], nota: 0, prof: 1 }; r.nos = nos; r.ms = Date.now() - t; r.calor = Array.from(calor); return r;
   }
+  // material puro, do lado de quem joga, já resolvidas as capturas: serve para saber se uma peça foi entregue
+  function material() { var s = 0; for (var q = 0; q < 120; q++) { if (q & 136) { q += 7; continue; } var t = Math.abs(b[q]); if (t && t < 6) s += b[q] > 0 ? VAL[t] : -VAL[t]; } return s * vez; }
+  function trocas(a, z, n) { var s = material(); if (s >= z || n > 9) return s; if (s > a) a = s; var L = ordenar(gerar(true)); for (var i = 0; i < L.length; i++) { if (!fazer(L[i])) continue; s = -trocas(-z, -a, n + 1); voltar(); if (s >= z) return s; if (s > a) a = s; } return a; }
+  // chance de vencer, de 0 a 100, a partir da nota em centésimos de peão (mesma curva usada pelo Lichess)
+  function chance(n) { return 50 + 50 * (2 / (1 + Math.exp(-0.00368208 * Math.max(-1500, Math.min(1500, n)))) - 1); }
+  // dá nota para todos os lances de uma posição e compara com o que foi jogado
+  function julgar(f, lance, ultimo) {
+    fen(f); VAL[5] = 900; nos = 0; calor = new Float64Array(128); parar = false; var t = Date.now(), L = legais().map(function (m) { return { lance: m, nota: 0, pv: [] }; }), feito = 0; fimT = t + 2000;
+    for (var p = 2; p <= 5; p++) {
+      var novo = []; for (var i = 0; i < L.length; i++) { var pv = []; fazer(L[i].lance); var s = -buscar(p - 1, -1e5, 1e5, 1, pv, L[i].pv[1]); voltar(); if (parar) break; novo.push({ lance: L[i].lance, nota: s, pv: [L[i].lance].concat(pv) }); }
+      if (parar) break; novo.sort(function (x, y) { return y.nota - x.nota; }); L = novo; feito = p; if (Date.now() - t > 420) break;
+    }
+    parar = false; fimT = Date.now() + 1000; var M = L[0], J = L.filter(function (x) { return x.lance === lance; })[0], cM = chance(M.nota), cJ = chance(J.nota), perda = Math.max(0, cM - cJ), mat = trocas(-1e5, 1e5, 0), cap = Math.abs(b[lance >> 7 & 127]), pa = lance >> 7 & 127, m0 = material();
+    fazer(lance); var m1 = -trocas(-1e5, 1e5, 0); voltar(); var dado = m0 - m1, tipo;
+    if (L.length === 1) tipo = 'unico'; else if (perda < 2 && dado >= 200 && J.nota > -60 && (M.nota < 900 || (J.nota > 29000 && J.nota < 29999)) && L[1].nota < 1200 && dado > (m0 - mat) + 150) tipo = 'brilhante';
+    else if (J === M && cM - chance(L[1].nota) >= 10 && !(cap && pa === ultimo)) tipo = 'otimo'; else if (J === M || perda < .6) tipo = 'melhor'; else if (perda < 5) tipo = 'bom'; else if (perda < 10) tipo = 'imprecisao'; else if (perda < 18) tipo = 'erro'; else tipo = 'capivarada';
+    var k = vez; return { tipo: tipo, perda: perda, precisao: Math.max(0, Math.min(100, 103.1668 * Math.exp(-.04354 * perda) - 3.1669)), melhor: M.lance, notaMelhor: M.nota, nota: J.nota, brancas: J.nota * k, pvMelhor: M.pv.slice(0, 4), pv: J.pv.slice(0, 4), dado: dado, prof: feito, nos: nos, ms: Date.now() - t };
+  }
   function perft(p) { if (!p) return 1; var s = 0; gerar().forEach(function (m) { if (fazer(m)) { s += perft(p - 1); voltar(); } }); return s; }
   function parado() { if (meio >= 100) return true; var n = 0; for (var q = 0; q < 120; q++) { if (q & 136) { q += 7; continue; } var t = Math.abs(b[q]); if (t && t < 6) { if (t !== 2 && t !== 3) return false; n++; } } return n < 2; }
   function escrever() { var s = '', r, c, v; for (r = 7; r >= 0; r--) { v = 0; for (c = 0; c < 8; c++) { var p = b[r * 16 + c]; if (!p) v++; else { if (v) s += v; v = 0; var l = 'pnbrqk'[Math.abs(p) - 1]; s += p > 0 ? l.toUpperCase() : l; } } if (v) s += v; if (r) s += '/'; } var k = ''; for (c = 0; c < 4; c++) if (roque & 1 << c) k += 'KQkq'[c]; return s + (vez > 0 ? ' w ' : ' b ') + (k || '-') + ' ' + (ep < 0 ? '-' : nome(ep)) + ' ' + meio + ' 1'; }
 
-  raiz.Motor = { INI: INI, fen: fen, escrever: escrever, legais: legais, fazer: fazer, voltar: voltar, xeque: xeque, pensar: pensar, perft: perft, parado: parado, casa: casa, nome: nome,
+  raiz.Motor = { INI: INI, fen: fen, escrever: escrever, legais: legais, fazer: fazer, voltar: voltar, xeque: xeque, pensar: pensar, julgar: julgar, perft: perft, parado: parado, casa: casa, nome: nome,
     em: function (q) { return b[q]; }, vez: function () { return vez; }, peca: function (q, dama) { VAL[5] = dama; return b[q] ? peca(q, eFinal()) : 0; }, soma: function (dama) { VAL[5] = dama; return avaliar(); } };
-  if (typeof document === 'undefined' && typeof raiz.postMessage === 'function') raiz.onmessage = function (e) { raiz.postMessage({ id: e.data.id, r: raiz.Motor.pensar(e.data.fen, e.data.prof, e.data.dama) }); };
+  if (typeof document === 'undefined' && typeof raiz.postMessage === 'function') raiz.onmessage = function (e) { var x = e.data; raiz.postMessage({ id: x.id, r: x.julgar ? raiz.Motor.julgar(x.fen, x.julgar, x.ultimo) : raiz.Motor.pensar(x.fen, x.prof, x.dama) }); };
 })(typeof self !== 'undefined' ? self : globalThis);

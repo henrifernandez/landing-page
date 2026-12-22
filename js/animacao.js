@@ -39,7 +39,7 @@ var CAPITULOS = [
 ].map(function (c) { return { numero: c.numero, nome: c.nome, t: visto(c.t) }; });
 
 var LEGENDAS = [
-  { a: 0, titulo: 'O protótipo de hoje', texto: 'Ele se liga ao computador por um cabo USB-C e entra num site de teste.' },
+  { a: 0, titulo: 'O protótipo em uso', texto: 'Ele se liga ao computador por um cabo USB-C e entra num site de teste.' },
   { a: 2.8, titulo: 'Conexão pelo USB', texto: 'Primeira forma: um cabo liga a entrada USB-C da placa ao computador e a chave é ligada.' },
   { a: 6.6, titulo: 'PIN', texto: 'O site solicita o acesso com a chave e o sistema pede o PIN.' },
   { a: 10.4, titulo: 'PIN cifrado', texto: 'O navegador envia o PIN cifrado pelo USB. A placa o decifra e o confere internamente.' },

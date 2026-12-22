@@ -1,4 +1,4 @@
-/* movimento.js: menu que acompanha, botões que chegam perto do mouse, entradas ao rolar, vitrine e teclado. */
+/* movimento.js: menu que acompanha, botões que chegam perto do mouse, entradas ao rolar e vitrine. */
 (function () {
   'use strict';
   window.MOVIMENTO = true;
@@ -19,22 +19,19 @@
     if (fino) { ls.forEach(function (a) { a.addEventListener('mouseenter', function () { para(a); }); }); nav.addEventListener('mouseleave', function () { para(ls[at]); }); }
   })();
 
-  /* ---------- teclado com o nome: aperta com o mouse, com o dedo ou com o teclado de verdade ---------- */
+  /* ---------- vitrine: um site por vez. Ele passa pelas quatro telas, volta ao começo e só então chama o outro ---------- */
   (function () {
-    var cx = $('#teclado'), T = 'HENRIQUE'.split('').map(function (l, i) { var b = d.createElement('button'); b.type = 'button'; b.className = 'tecla'; b.textContent = l; b.style.setProperty('--h', 196 + i * 8); cx.appendChild(b); return b; });
-    function aperta(i) { T[i].classList.add('baixa'); if (!calmo) T.forEach(function (b, k) { if (k === i) return; setTimeout(function () { b.classList.add('onda'); setTimeout(function () { b.classList.remove('onda'); }, 170); }, Math.abs(k - i) * 55); }); } function solta(i) { T[i].classList.remove('baixa'); }
-    T.forEach(function (b, i) { b.addEventListener('pointerdown', function () { aperta(i); }); ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (n) { b.addEventListener(n, function () { solta(i); }); }); b.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) aperta(i); }); b.addEventListener('keyup', function () { solta(i); }); });
-    var us = {}; addEventListener('keydown', function (e) { if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return; var l = e.key.toUpperCase(), n = 'HENRIQUE'.indexOf(l); if (l.length !== 1 || n < 0) return; if (l === 'E' && us.e) n = 7; if (l === 'E') us.e = !us.e; us[l] = n; aperta(n); }); addEventListener('keyup', function (e) { var l = e.key.toUpperCase(); if (us[l] !== undefined && l.length === 1 && 'HENRIQUE'.indexOf(l) >= 0) solta(us[l]); });
-    cx.escrever = function () { T.forEach(function (b, i) { setTimeout(function () { aperta(i); setTimeout(function () { solta(i); }, 120); }, 250 + i * 130); }); };
-  })();
-
-  /* ---------- vitrine: cada site rola sozinho, uma tela por vez ---------- */
-  (function () {
-    todos('.site').forEach(function (s, i) {
-      var q = 0, vis = false, id = 0; function anda() { q = (q + 1) % 4; s.style.setProperty('--q', q); }
-      if (calmo) return; new IntersectionObserver(function (e) { vis = e[0].isIntersecting; clearInterval(id); if (vis) id = setTimeout(function () { anda(); id = setInterval(anda, 3200); }, 1500 + i * 900); }, { threshold: .45 }).observe(s);
-      if (fino) { var j = s.querySelector('.nav-janela'); s.addEventListener('mousemove', function (e) { var b = j.getBoundingClientRect(); j.style.setProperty('--ry', ((e.clientX - b.left) / b.width - .5) * 7 + 'deg'); j.style.setProperty('--rx', (.5 - (e.clientY - b.top) / b.height) * 5 + 'deg'); }); s.addEventListener('mouseleave', function () { j.style.removeProperty('--rx'); j.style.removeProperty('--ry'); }); }
-    });
+    var V = $('.vitrine'), S = todos('.site'), vez = 0, q = 0, id = 0, vis = false, preso = false, lado = function () { return innerWidth > 900; };
+    S.forEach(function (s) { var p = d.createElement('span'); p.className = 'passos'; p.setAttribute('aria-hidden', 'true'); for (var i = 0; i < 4; i++) p.appendChild(d.createElement('i')); s.querySelector('.nav-janela').appendChild(p); });
+    if (calmo) return; V.classList.add('viva');
+    function pinta() { S.forEach(function (s, i) { var eu = i === vez; s.classList.toggle('vez', eu); s.style.setProperty('--q', eu ? q : 0); todos('.passos i', s).forEach(function (t, k) { t.className = eu && k < q ? 'foi' : ''; if (eu && k === q && vis) { t.offsetWidth; t.className = 'vai'; } }); }); }
+    function anda() { if (q < 3) q++; else { q = 0; if (!preso && lado()) vez = 1 - vez; } pinta(); } function liga() { clearInterval(id); if (vis) id = setInterval(anda, 2800); }
+    function troca(i, p) { preso = p; if (i !== vez) { vez = i; q = 0; pinta(); liga(); } } pinta();
+    new IntersectionObserver(function (e) { vis = e[0].isIntersecting; pinta(); liga(); }, { threshold: .15 }).observe(V);
+    S.forEach(function (s, i) { if (fino) { s.addEventListener('mouseenter', function () { troca(i, true); }); s.addEventListener('mouseleave', function () { preso = false; }); } s.addEventListener('focus', function () { troca(i, true); }); s.addEventListener('blur', function () { preso = false; });
+      if (fino) { var j = s.querySelector('.nav-janela'); s.addEventListener('mousemove', function (e) { var b = j.getBoundingClientRect(); j.style.setProperty('--ry', ((e.clientX - b.left) / b.width - .5) * 7 + 'deg'); j.style.setProperty('--rx', (.5 - (e.clientY - b.top) / b.height) * 5 + 'deg'); }); s.addEventListener('mouseleave', function () { j.style.removeProperty('--rx'); j.style.removeProperty('--ry'); }); } });
+    // no celular eles ficam um embaixo do outro: quem está mais perto do meio da tela é o da vez
+    addEventListener('scroll', function () { if (!vis || lado()) return; var m = S.map(function (s) { var b = s.getBoundingClientRect(); return Math.abs((b.top + b.bottom) / 2 - innerHeight / 2); }); troca(m[0] <= m[1] ? 0 : 1, false); }, { passive: true });
   })();
   if (calmo) return;
 
@@ -51,15 +48,14 @@
   /* ---------- entradas ao rolar ---------- */
   var DE = { sobe: ['translateY(34px)', 750], esq: ['translateX(-44px)', 850], dir: ['translateX(56px)', 900], zoom: ['translateY(30px) scale(.965)', 950] };
   function marca(sel, tipo, passo) { todos(sel).forEach(function (e, i) { if (e.dataset.e) return; e.dataset.e = tipo; e._d = passo ? i % passo[0] * passo[1] : 0; }); }
-  marca('.sobre-abre h2, .cab h2, .contato h2, .neg-abre h3, .fases-cab h4', 'sobe'); marca('.sobre-abre div>p, .cab p, .neg-abre p, .fases-cab p', 'sobe', [2, 90]); marca('.teclado', 'esq'); marca('.teclado-caixa p', 'sobe'); marca('.sobre .duas h3', 'sobe', [2, 80]);
+  marca('.sobre-abre h2, .cab h2, .contato h2, .neg-abre h3', 'sobe'); marca('.sobre-abre div>p, .cab p, .neg-abre p', 'sobe', [2, 90]); marca('.sobre .duas h3', 'sobe', [2, 80]);
   todos('.tabela').forEach(function (t) { todos(':scope>div', t).forEach(function (x, i) { x.dataset.e = 'sobe'; x._d = i * 70; x.classList.add('tr'); }); }); todos('.tem>div').forEach(function (x, i) { x.dataset.e = 'sobe'; x._d = i * 80; x.classList.add('tr'); }); todos('.contato li').forEach(function (x, i) { x.dataset.e = 'esq'; x._d = i * 90; x.classList.add('tr'); });
-  marca('.asp-abre .texto', 'esq'); marca('.fases button', 'sobe', [2, 110]); marca('.palco3d', 'zoom'); marca('.proj .texto>*', 'esq', [5, 60]); marca('.proj>.janela', 'dir'); marca('.site', 'zoom', [2, 130]); marca('.moldura', 'esq'); marca('.mesa-x>.janela', 'dir');
+  marca('.asp-abre .texto', 'esq'); marca('.palco3d', 'zoom'); marca('.proj .texto>*', 'esq', [5, 60]); marca('.proj>.janela', 'dir'); marca('.site', 'zoom', [2, 130]); marca('.moldura', 'esq'); marca('.mesa-x>.janela', 'dir');
   var CH = {
     'g-par': function (s) { var c = s.querySelector('.curva'), l = c.getTotalLength(); c.animate([{ strokeDasharray: l + ' ' + l, strokeDashoffset: l }, { strokeDasharray: l + ' ' + l, strokeDashoffset: 0 }], { duration: 1500, delay: 350, easing: 'cubic-bezier(.6,0,.2,1)', fill: 'backwards' }); },
     'g-sp': function (s) { todos('circle', s).forEach(function (c) { c.animate([{ transform: 'translateY(26px)', opacity: 0 }, { transform: 'none' }], { duration: 650, delay: 300 + (+c.getAttribute('cx')) * 1.5, easing: MOLA, fill: 'backwards' }); }); },
     fila: function (s) { todos('li', s).forEach(function (c, i) { c.animate([{ transform: 'translateX(26px)', opacity: 0 }, { transform: 'none' }], { duration: 600, delay: 350 + i * 85, easing: MOLA, fill: 'backwards' }); }); },
-    tab: function (s) { todos('.pc:not([hidden])', s).forEach(function (c, i) { c.animate([{ transform: 'translateY(-70%)', opacity: 0 }, { transform: 'translateY(4%)', opacity: 1, offset: .7 }, { transform: 'none' }], { duration: 620, delay: 250 + (i % 8) * 45 + (i >> 3) * 90, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'backwards' }); }); },
-    teclado: function (s) { s.escrever(); }
+    tab: function (s) { todos('.pc:not([hidden])', s).forEach(function (c, i) { c.animate([{ transform: 'translateY(-70%)', opacity: 0 }, { transform: 'translateY(4%)', opacity: 1, offset: .7 }, { transform: 'none' }], { duration: 620, delay: 250 + (i % 8) * 45 + (i >> 3) * 90, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'backwards' }); }); }
   };
   var ob = new IntersectionObserver(function (es) {
     es.forEach(function (x) {

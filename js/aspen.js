@@ -61,7 +61,7 @@
   function vista(v) { d.querySelectorAll('.vista').forEach(function (x) { x.hidden = x.dataset.vista !== v; }); if (abrir[v]) { var f = abrir[v]; abrir[v] = null; f(); } }
   function marca(lista, b) { d.querySelectorAll(lista).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); }
   abas.addEventListener('click', function (e) { var v = e.target.dataset.aba; if (v) { sub = v; marca('#abas-hoje button', e.target); vista(v); } });
-  $('.fases').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var h = b.dataset.fase === 'hoje'; marca('.fases button', b); abas.hidden = !h; vista(h ? sub : 'usar'); });
+  $('.versoes').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var h = b.dataset.fase === 'hoje'; marca('.versoes button', b); $('.ver-bola').style.transform = 'translateX(' + (h ? 0 : b.offsetLeft) + 'px)'; abas.hidden = !h; vista(h ? sub : 'usar'); });
   perto($('#palco3d'), function () { if (sub === 'pecas') vista('pecas'); });
 
   /* ---------- a bancada ---------- */
@@ -80,7 +80,7 @@
     });
     function ver(id) {
       var p = PE.filter(function (x) { return x[0] === id; })[0]; atual = p ? id : null; [caixa, pinos].forEach(function (c) { [].forEach.call(c.children, function (b) { if (c === caixa) b.setAttribute('aria-pressed', b.dataset.id === atual); b.classList.toggle('on', b.dataset.id === atual); }); });
-      nome.textContent = p ? p[1] : 'Peça por peça'; diz.textContent = p ? p[3] : 'São seis partes. Toque num número para ver o que ela faz e no que ela vira.'; if (p) { var f = d.createElement('span'), t = d.createElement('b'); t.textContent = 'Na chave pronta'; f.className = 'vira'; f.appendChild(t); f.appendChild(d.createTextNode(p[4])); diz.appendChild(f); } if (V) V.escolher(atual);
+      nome.textContent = p ? p[1] : 'Já funciona, em seis peças'; diz.textContent = p ? p[3] : 'Ligadas por fio, elas já entram num site de teste. Toque num número para ver o que cada uma faz e no que vira na v1.0.'; if (p) { var f = d.createElement('span'), t = d.createElement('b'); t.textContent = 'Na v1.0'; f.className = 'vira'; f.appendChild(t); f.appendChild(d.createTextNode(p[4])); diz.appendChild(f); } if (V) V.escolher(atual);
     }
     function pinar(l) { l.forEach(function (p, i) { pinos.children[i].style.transform = 'translate(' + p[0].toFixed(1) + 'px,' + p[1].toFixed(1) + 'px)'; }); }
     function mostrar(f) { foto.hidden = !f; pinos.hidden = f; bf.setAttribute('aria-pressed', f); bf.textContent = f ? 'Ver o modelo em 3D' : 'Ver a foto real'; }
