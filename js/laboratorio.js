@@ -131,7 +131,7 @@
   /* ---------- palco ---------- */
   var EXP = { fis: fis, qui: qui, bio: bio };
   function mede() { var r = Math.min(window.devicePixelRatio || 1, 2.5); W = palco.clientWidth; H = palco.clientHeight; cv.width = Math.round(W * r); cv.height = Math.round(H * r); c.setTransform(r, 0, 0, r, 0, 0); }
-  function quadro(t) { if (!vendo || d.hidden) { rodando = false; return; } var dt = Math.min(.05, (t - antes) / 1000 || 0); antes = t; T += dt; c.lineCap = 'butt'; if (atual.passo(dt)) requestAnimationFrame(quadro); else rodando = false; }
+  function quadro(t) { if (!vendo || d.hidden) { rodando = false; return; } var dt = lim((t - antes) / 1000 || 0, 0, .05); antes = t; T += dt; c.lineCap = 'butt'; var segue = true; try { segue = atual.passo(dt); } catch (e) { rodando = false; throw e; } if (segue) requestAnimationFrame(quadro); else rodando = false; }
   function acorda() { if (rodando || !vendo || !W) return; rodando = true; antes = performance.now(); requestAnimationFrame(quadro); }
   function abre(id, foco) { var b = abas.querySelector('[data-exp=' + id + ']'); [].forEach.call(abas.children, function (x) { x.setAttribute('aria-pressed', x === b); }); ctl.textContent = ''; ctl.className = 'lab-ctl ' + id; atual = EXP[id]; atual.abre(); cv.style.cursor = id === 'fis' ? 'crosshair' : 'default'; if (foco && !calmo) palco.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.16,1,.3,1)' }); acorda(); }
   abas.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { mexeu = false; abre(b.dataset.exp, true); } });
