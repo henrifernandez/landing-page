@@ -1,213 +1,196 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="Portfólio profissional de Enzo Henrique Fernandes — estudante de Desenvolvimento de Sistemas com foco em IA e Automação." />
-<title>Enzo Henrique Fernandes — IA & Automação</title>
-<link rel="stylesheet" href="style.css" />
-<script>document.documentElement.classList.add('js')</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Enzo Henrique Fernandes, desenvolvimento, dados e automação</title>
+<meta name="description" content="Portfólio de Enzo Henrique Fernandes, estudante de Desenvolvimento de Sistemas com foco em IA, dados e automação.">
+<meta name="theme-color" content="#070B14">
+<meta property="og:type" content="website"><meta property="og:url" content="https://enzohf.vercel.app/">
+<meta property="og:image" content="https://enzohf.vercel.app/midia/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Enzo Henrique Fernandes">
+<meta property="og:description" content="Desenvolvimento, dados e automação. O código da página é para mexer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E1728'/%3E%3Cpath d='M8 10l6 6-6 6' fill='none' stroke='%236FA3FF' stroke-width='3'/%3E%3Cpath d='M17 22h8' stroke='%23DCE6F7' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" href="fontes/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/movimento.css">
+<script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&"IntersectionObserver"in window&&Element.prototype.animate)document.documentElement.className="anima";setTimeout(function(){if(!window.MOVIMENTO)document.documentElement.className=""},4000)</script>
 </head>
 <body>
-<div class="loader" id="siteLoader"><div class="loader-logo"><span>E</span><span>H</span><span class="dot">.</span><i class="loader-line"></i></div></div>
-<div class="scroll-progress" id="scrollProgress"></div>
-<div class="navbar"><header class="container nav"><a href="#inicio" class="brand">EH<span>.</span></a><nav class="navlinks"><a href="#habilidades">Habilidades</a><a href="#formacao">Formação</a><a href="#cursos">Cursos & Idiomas</a><a href="#contato">Contato</a></nav></header></div>
+<a class="pular" href="#projetos">Pular para os projetos</a>
+<header class="topo" id="topo"><div class="menu">
+  <a class="marca" href="#inicio" aria-label="Enzo Henrique, voltar ao início"><b>E</b><b>H</b><b class="pt">.</b></a>
+  <nav aria-label="Principal"><i class="pilula" aria-hidden="true"></i><a href="#sobre">Sobre</a><a href="#projetos">Projetos</a><a href="#xadrez">Xadrez</a><a href="#contato">Contato</a></nav>
+  <i class="lido" aria-hidden="true"></i>
+</div></header>
+
 <main>
-<section class="hero" id="inicio"><div class="container hero-grid"><div class="hero-intro"><div class="eyebrow">Portfólio pessoal · 2026</div><h1>Enzo Henrique <em>Fernandes</em></h1><p class="hero-copy"><strong>Estudante de Desenvolvimento de Sistemas</strong>, com foco em IA e automação. Atuo da modelagem de banco de dados à criação de fluxos automatizados com Python e n8n, sempre buscando transformar dados em soluções que resolvam problemas reais.</p><div class="actions"><a class="btn primary" href="mailto:henryque.alc@gmail.com"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>E-mail</a><a class="btn" href="https://www.linkedin.com/in/enzo-henrique-fernandes" target="_blank" rel="noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.44-2.14 2.94v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg>LinkedIn</a></div></div><div class="hero-card"><div class="code-top"><div class="dots"><i class="dot dot-live"></i><i class="dot"></i><i class="dot"></i></div><span class="filename">direction.ts</span></div><div class="code"><div class="line"><span class="dim">const</span> <span class="blue">direction</span> = {</div><div class="line">&nbsp;&nbsp;focus: <span class="green">"IA & Automação"</span>,</div><div class="line">&nbsp;&nbsp;mindset: <span class="green">"build & learn"</span>,</div><div class="line">&nbsp;&nbsp;location: <span class="green">"Guarulhos, SP"</span></div><div class="line">};<span class="cursor">▌</span></div></div><div class="mini-stat"><span>Próximo objetivo</span><strong class="cycle" data-items="Transformar dados em soluções|Automatizar processos repetitivos|Aprender um pouco mais todo dia">Transformar dados em soluções</strong></div></div></div></section>
-<section class="section" id="habilidades"><div class="container"><div class="section-head reveal"><div><div class="eyebrow">01 · Toolkit</div><h2>Habilidades<br>técnicas</h2></div><p class="section-intro">Uma base prática para construir, automatizar e entender sistemas orientados por dados.</p></div><div class="skills-grid reveal-group"><article class="skill-card"><div class="icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div><h3>Linguagens</h3><div class="tags"><span class="tag">HTML5</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Java</span><span class="tag">PHP</span><span class="tag">Python</span><span class="tag">MySQL</span></div></article><article class="skill-card"><div class="icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div><h3>Ferramentas</h3><div class="tags"><span class="tag">Git / GitHub</span><span class="tag">VS Code</span><span class="tag">Notion</span><span class="tag">n8n</span><span class="tag">LM Studio</span></div></article><article class="skill-card"><div class="icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg></div><h3>Banco de Dados</h3><div class="tags"><span class="tag">SQL Server</span><span class="tag">Modelagem</span><span class="tag">Criação</span><span class="tag">Manutenção</span><span class="tag">Consultas</span></div></article></div></div></section>
-<section class="section" id="formacao"><div class="container"><div class="section-head reveal"><div><div class="eyebrow">02 · Formação</div><h2>Aprendizado<br>em movimento</h2></div></div><div class="education reveal-group"><article class="edu-card"><div class="year">2024 — 2026</div><h3>Técnico em Desenvolvimento de Sistemas</h3><p class="muted">ETEC de Itaquaquecetuba · 3º ano</p></article><article class="edu-card"><div class="year">Conclusão prevista</div><h3>2026</h3><p class="muted">Formação técnica com direção clara para IA, dados e automação.</p></article></div></div></section>
-<section class="section" id="cursos"><div class="container"><div class="section-head reveal"><div><div class="eyebrow">03 · Complementar</div><h2>Cursos<br>&amp; idiomas</h2></div><p class="section-intro">Formação contínua fora da sala de aula, em cursos técnicos e no domínio de idiomas.</p></div><div class="split-grid"><div class="split-col"><h3 class="split-title">Extracurriculares</h3><div class="timeline reveal-group"><article class="course"><div class="year">Out / Nov 2025</div><h3>Banco de Dados para Data Science</h3><p>SENAI-SP</p></article><article class="course"><div class="year">2025</div><h3>Administrando Banco de Dados</h3><p>Fundação Bradesco</p></article><article class="course"><div class="year">2024</div><h3>Fundamentos de TI: Hardware e Software</h3><p>Fundação Bradesco</p></article></div></div><div class="split-col"><h3 class="split-title">Idiomas</h3><div class="languages reveal-group"><div class="language"><div class="lang-row"><span>Português</span><span class="level">Nativo</span></div><div class="bar"><span style="width:100%"></span></div></div><div class="language"><div class="lang-row"><span>Inglês</span><span class="level">B1</span></div><div class="bar"><span style="width:60%"></span></div></div><div class="language"><div class="lang-row"><span>Espanhol</span><span class="level">B1</span></div><div class="bar"><span style="width:60%"></span></div></div></div></div></div></div></section>
+<section class="abre larg" id="inicio">
+  <div class="abre-texto">
+    <h1 aria-label="Enzo Henrique Fernandes"><span class="lh"><span>Enzo</span></span> <span class="lh"><span>Henrique</span></span> <span class="lh"><span>Fernandes</span></span></h1>
+    <p>Estudante de Desenvolvimento de Sistemas, com foco em IA, dados e automação. Gosto de construir do banco de dados até a tela e de entender como as coisas funcionam por dentro.</p>
+    <div class="acoes"><a class="botao cheio" href="#projetos">Ver projetos</a><a class="botao" href="#contato">Entrar em contato</a></div>
+  </div>
+  <div class="janela terminal" id="terminal">
+    <div class="barra"><i class="vivo-ponto"></i><i></i><i></i><span>direction.ts</span></div>
+    <div class="linhas">
+      <div><b class="d">const</b> <b class="k">direction</b> = {</div>
+      <div>  focus: <b class="s">"IA &amp; Automação"</b>,</div>
+      <div>  mindset: <b class="s">"build &amp; learn"</b>,</div>
+      <div>  location: <b class="s">"Guarulhos, SP"</b></div>
+      <div>};<span class="cursor" aria-hidden="true">▌</span></div>
+    </div>
+    <div class="objetivo"><span>Próximo objetivo</span><strong id="ciclo">Transformar dados em soluções</strong></div>
+  </div>
+</section>
+
+<section class="larg sobre" id="sobre">
+  <div class="sobre-abre"><h2>Sobre mim</h2>
+    <div><p class="grande">Estudo tecnologia todos os dias e aprendo melhor com a mão na massa, construindo, errando e anotando o que descobri.</p>
+    <p>Agora exploro o que acontece quando a IA se conecta a automações e a bancos de dados. Também me interessam ciência de dados, segurança e criptografia. Fora do código, jogo xadrez e acompanho o São Paulo FC, e os dois acabaram virando projeto.</p></div></div>
+  <div class="duas">
+  <div><h3>Formação</h3>
+    <dl class="tabela">
+      <div><dt>2024 a 2026</dt><dd>Técnico em Desenvolvimento de Sistemas<small>ETEC de Itaquaquecetuba</small></dd></div>
+      <div><dt>2025</dt><dd>Banco de Dados para Data Science<small>SENAI-SP</small></dd></div>
+      <div><dt>2025</dt><dd>Administrando Banco de Dados<small>Fundação Bradesco</small></dd></div>
+      <div><dt>2024</dt><dd>Fundamentos de TI, hardware e software<small>Fundação Bradesco</small></dd></div>
+    </dl></div>
+  <div><h3>Ferramentas</h3>
+    <dl class="tabela">
+      <div><dt>Código</dt><dd>Python, JavaScript, Java, PHP, HTML e CSS</dd></div>
+      <div><dt>Dados</dt><dd>MySQL, SQL Server, PostgreSQL, pandas</dd></div>
+      <div><dt>Automação e IA</dt><dd>n8n, conectores MCP, LM Studio</dd></div>
+      <div><dt>Processo</dt><dd>Git, GitHub, testes, Notion, Obsidian</dd></div>
+      <div><dt>Idiomas</dt><dd>Português nativo, inglês B1, espanhol B1</dd></div>
+    </dl></div>
+  </div>
+</section>
+
+<section class="projetos larg" id="projetos">
+  <header class="cab"><h2>Projetos</h2><p>Todos dão para mexer aqui mesmo. No código, os valores em destaque mudam o resultado na hora.</p></header>
+
+  <article class="asp" id="aspen">
+    <div class="asp-abre">
+      <div class="texto"><h3><img src="midia/escudo.png" width="48" height="48" alt="">Aspen Core</h3>
+        <p>O maior dos meus projetos, e também o meu TCC. É uma empresa em estágio de protótipo, criada em equipe na ETEC, em torno de uma chave física que prova que é você. Sou CTO e cuido do back-end, do banco de dados e dos testes.</p>
+        <p class="tec">Node.js, Firebase, React Native, ESP32</p>
+        <p class="links"><a href="https://aspen-site.pages.dev">Abrir o site do Aspen</a></p></div>
+      <dl class="tem">
+        <div><dt>A chave</dt><dd>Assina um desafio usando um chip de segurança. O protótipo já entra num site de teste por USB.</dd></div>
+        <div><dt>O site</dt><dd>Conta, planos e cadastro das chaves. Já está em produção.</dd></div>
+        <div><dt>O aplicativo</dt><dd>Encontra a chave por Bluetooth e mostra no mapa onde ela foi vista. Roda em Android.</dd></div>
+        <div><dt>O painel</dt><dd>Administração de usuários, financeiro e auditoria.</dd></div>
+      </dl>
+    </div>
+    <div class="janela palco3d" id="palco3d">
+      <div class="versoes" role="group" aria-label="Qual chave ver">
+        <button type="button" data-fase="hoje" aria-pressed="true"><img src="midia/aspen-prototipo.webp" width="240" height="200" alt=""><span><b>Protótipo de bancada</b><small>Peças soltas, ligadas por fio. É com ele que eu testo.</small></span></button>
+        <button type="button" data-fase="depois" aria-pressed="false"><img src="midia/aspen-bastao.webp" width="240" height="200" alt=""><span><b>Chave de bolso</b><small>Tudo num bastão de metal. Ainda é um desenho.</small></span></button>
+        <i class="ver-luz" aria-hidden="true"></i>
+      </div>
+      <div class="corpo3d">
+      <div class="abas" id="abas-hoje" role="group" aria-label="O protótipo"><button type="button" data-aba="pecas" aria-pressed="true">Conhecer as peças</button><button type="button" data-aba="demo" aria-pressed="false">Ver funcionando</button><i aria-hidden="true"></i></div>
+      <div class="vista" data-vista="usar" hidden>
+        <div class="cena" id="cena-chave"><p class="oculto">Modelo 3D da Aspen Key ao lado de um notebook.</p></div>
+        <div class="painel"><h4 id="pv-titulo">Simule uma entrada</h4>
+          <p id="pv-diz" role="status">A ideia é levar as peças da bancada para dentro deste bastão. Conecte no notebook e entre num site de teste.</p>
+          <div class="acoes"><button type="button" class="botao cheio" id="pv-ir">Conectar a chave</button><button type="button" class="botao" id="pv-falso" hidden>Testar um golpe</button></div>
+          <ol class="troca"><li id="tr-desafio"><span>Desafio do site</span><code>aguardando</code></li><li id="tr-assina"><span>Assinatura da chave</span><code>aguardando</code></li><li id="tr-confere"><span>Conferência</span><code>aguardando</code></li></ol>
+          <p class="nota">O bastão ainda é um desenho e pode mudar. A assinatura é real, feita agora no seu navegador com o mesmo algoritmo do protótipo.</p></div>
+      </div>
+      <div class="vista" data-vista="demo" hidden>
+        <div class="cena" id="cena-demo"><p class="oculto">Animação do protótipo entrando num site de teste.</p><button type="button" class="sobre-cena" id="dm-pausa">Pausar</button></div>
+        <div class="painel"><h4 id="dm-titulo">O protótipo em uso</h4><p id="dm-diz">Carregando a animação.</p>
+          <ol class="caps" id="dm-caps"></ol>
+          <p class="nota">Animação ilustrativa. Firmware de laboratório, sem certificação FIDO e ainda sem uso em contas reais.</p></div>
+      </div>
+      <div class="vista" data-vista="pecas">
+        <div class="cena" id="cena-bancada"><p class="oculto">Modelo 3D da bancada, com placa ESP32-S3, chip de segurança e leitor NFC numa protoboard.</p><div id="pinos" aria-hidden="true"></div><button type="button" class="sobre-cena" id="ver-foto" aria-pressed="false">Ver a foto real</button><img id="foto-bancada" src="midia/bancada-foto.webp" width="720" height="960" loading="lazy" alt="Foto da bancada do protótipo, com fios coloridos, leitor NFC vermelho e a placa de controle" hidden></div>
+        <div class="painel"><p class="peca-chip" id="peca-chip">6 peças</p><h4 id="peca-nome">Ainda é grande, mas já funciona</h4><p id="peca-diz" role="status">Juntas, estas peças já entram num site de teste. Toque em uma para ver o que ela faz e onde ela vai parar na chave de bolso.</p></div>
+        <div class="pecas" id="pecas" role="group" aria-label="Peças do protótipo"></div>
+      </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="proj" id="laboratorio">
+    <div class="texto"><h3>Laboratório Vestibular</h3>
+      <p>Cada tema vira um laboratório em que você arrasta, ajusta e vê o conceito mudar. São oito matérias, 489 desafios, nenhuma conta obrigatória e mais de 2 mil testes automatizados.</p>
+      <p>Trouxe três experimentos para cá. O desenho é novo, mas as contas são as mesmas do site.</p>
+      <p class="tec">React, TypeScript, Vite, Vitest</p>
+      <p class="links"><a href="https://laboratorio-vestibular.vercel.app">Abrir o site</a><a href="https://github.com/henrifernandez/laboratorio-vestibular">Ver o código</a></p></div>
+    <div class="janela lab">
+      <div class="lab-abas" id="lab-abas" role="group" aria-label="Escolha um experimento"><button type="button" data-exp="bio">Biologia</button><button type="button" data-exp="fis">Física</button><button type="button" data-exp="qui">Química</button></div>
+      <div class="lab-palco"><canvas id="lab-tela" role="img" aria-labelledby="lab-tit" aria-describedby="lab-diz"></canvas></div>
+      <div class="lab-pe"><div class="lab-txt"><h4 id="lab-tit"></h4><p id="lab-diz"></p></div><div class="lab-ctl" id="lab-ctl"></div></div>
+    </div>
+  </article>
+
+  <article class="proj" id="saopaulo">
+    <div class="texto"><h3>São Paulo FC em dados</h3>
+      <p>Um retrato do time em 102 jogos do Brasileirão, de 2024 a 2026. Reuni posse de bola, chances criadas e resultados para comparar vitórias, empates e derrotas, com testes estatísticos e um painel.</p>
+      <p class="tec">Python, pandas, SciPy, scikit-learn, Streamlit</p>
+      <p class="links"><a href="https://github.com/henrifernandez/sao-paulo-analise/blob/main/RELATORIO.md">Ler o relatório</a><a href="https://github.com/henrifernandez/sao-paulo-analise">Ver o código</a></p></div>
+    <div class="janela"><div class="barra"><i></i><i></i><i></i><span>analise.py</span></div>
+<pre class="cod">recorte = jogos[jogos.resultado == <button type="button" class="vivo s" id="t-r">"V"</button>]
+recorte[[<b class="s">"posse"</b>, <b class="s">"xg"</b>]].<b class="f">median</b>()
+
+<b class="o" id="t-r-diz"></b></pre>
+      <div class="result"><svg id="g-sp" viewBox="0 0 520 300" role="img" aria-label="Posse de bola e gols esperados em 102 jogos do São Paulo"></svg><p class="leitura" id="sp-diz" role="status"></p></div></div>
+  </article>
+
+  <article class="proj" id="tracker">
+    <div class="texto"><h3>Vestibular Tracker</h3>
+      <p>Acompanha simulados, erros e plano de estudo, com meta para qualquer prova. Assunto errado duas vezes entra sozinho na fila de revisão, e há sincronização opcional com o Notion.</p>
+      <p class="tec">Next.js, TypeScript, Prisma, Docker</p>
+      <p class="links"><a href="https://vestibular-tracker-open.vercel.app">Abrir a demonstração</a><a href="https://github.com/henrifernandez/vestibular-tracker-open">Ver o código</a></p></div>
+    <div class="janela"><div class="barra"><i></i><i></i><i></i><span>revisao.ts</span></div>
+<pre class="cod"><b class="k">export const</b> MIN_ERROS_REVISAO = <button type="button" class="vivo n" id="t-m">2</button>;
+
+<b class="k">const</b> fila = assuntos.<b class="f">filter</b>(
+  (a) =&gt; a.erros &gt;= MIN_ERROS_REVISAO
+);</pre>
+      <div class="result"><ul class="fila" id="fila"></ul><p class="leitura" id="m-diz" role="status"></p></div></div>
+  </article>
+
+  <article class="negocios" id="sites">
+    <div class="neg-abre"><h3>Sites para negócios da Grande São Paulo</h3>
+      <p>Cada negócio ganha um site com a cara dele e uma coisa que só ele tem. Faço do primeiro rascunho à publicação, com IA no processo.</p></div>
+    <div class="vitrine">
+      <a class="site" href="https://demo-marcenaria-zeta.vercel.app" style="--cor:#FF6A2B"><span class="nav-janela"><span class="barra"><i></i><i></i><i></i><span>Marcenaria</span></span><span class="tela"><img src="midia/site-marcenaria.webp" width="960" height="2400" loading="lazy" alt="Site da marcenaria, com aparador de nogueira em 3D"></span></span>
+        <span class="site-txt"><b>Marcenaria</b><span>A pessoa monta o móvel em 3D, digita as medidas e testa numa foto da própria casa.</span><em>Abrir o site</em></span></a>
+      <a class="site" href="https://demo-advocacia-steel.vercel.app" style="--cor:#E3A24A"><span class="nav-janela"><span class="barra"><i></i><i></i><i></i><span>Advocacia</span></span><span class="tela"><img src="midia/site-advocacia.webp" width="960" height="2400" loading="lazy" alt="Site do escritório de advocacia, com a estátua da Justiça em 3D"></span></span>
+        <span class="site-txt"><b>Escritório de advocacia</b><span>A estátua da Justiça se vira para quem chega, e uma triagem curta leva a conversa para o WhatsApp.</span><em>Abrir o site</em></span></a>
+    </div>
+    <p class="nota">Os dois são demonstrações, com nomes, preços e contatos fictícios.</p>
+  </article>
+
+</section>
+
+<section class="larg xadrez" id="xadrez">
+  <header class="cab"><h2>Xadrez, lance a lance</h2><p>Jogo xadrez e gosto de analisar as partidas depois. Aqui a análise sai a cada lance, do brilhante à capivarada.</p></header>
+  <div class="mesa-x">
+    <div class="tab-caixa"><div class="moldura"><div class="regua" id="regua" role="img" aria-label="Vantagem igual"><i></i><b>0,0</b></div><div class="tab" id="tab" role="group" aria-label="Tabuleiro, você joga de brancas"></div></div>
+      <div class="veredito" id="veredito" role="status"><i class="selo-l" aria-hidden="true"></i><div><b id="v-tit">Você joga de brancas</b><p id="x-diz">Toque numa peça e depois na casa.</p></div><svg class="capivara" viewBox="0 0 120 66" aria-hidden="true"><path d="M17 27c4-9 17-14 34-14 15 0 27 2 34 2 3-3 6-4 8-4 1-4 5-5 7-2l1 4c7 2 14 6 16 12 2 7-1 13-7 14-6 2-12 1-16 1-3 6-7 10-12 12l1 11h-9l-2-9c-9 2-20 2-29 0l-2 9h-9l1-12C20 47 13 37 17 27z"/><circle cx="101" cy="20" r="1.9"/><path class="t" d="M112 32c-2 2-5 2-7 1"/></svg></div></div>
+    <div class="janela"><div class="barra"><i class="vivo-ponto"></i><i></i><i></i><span>analise.js</span></div>
+<pre class="cod"><b class="k">const</b> profundidade = <button type="button" class="vivo n" id="x-prof">4</button>;
+<b class="k">const</b> valorDaDama = <button type="button" class="vivo n" id="x-dama">9</button>;</pre>
+      <p class="dica" id="x-dica">Mude um valor e ele passa a jogar diferente.</p>
+      <div class="placar"><div><span>Você</span><b id="p-voce"></b></div><svg id="x-graf" viewBox="0 0 300 84" preserveAspectRatio="none" role="img" aria-label="Vantagem ao longo da partida"></svg><div><span>Código</span><b id="p-cod"></b></div></div>
+      <div class="lances-x" id="x-log" role="log" aria-label="Lances analisados"></div>
+      <div class="x-acoes"><button type="button" class="botao" id="x-olho" aria-pressed="false">Ver como o código vê</button><button type="button" class="botao" id="x-desfaz">Desfazer</button><button type="button" class="botao" id="x-nova">Nova partida</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="larg contato" id="contato">
+  <h2>Vamos conversar</h2>
+  <ul><li><span>E-mail</span><a class="ir" href="mailto:henryque.alc@gmail.com">henryque.alc@gmail.com</a></li><li><span>GitHub</span><a class="ir" href="https://github.com/henrifernandez">henrifernandez</a></li><li><span>LinkedIn</span><a class="ir" href="https://www.linkedin.com/in/enzo-henrique-fernandes">enzo-henrique-fernandes</a></li></ul>
+  <footer>Enzo Henrique Fernandes, Guarulhos, SP. 2026</footer>
+</section>
 </main>
-<footer class="footer" id="contato"><div class="container"><div class="footer-main"><div><div class="eyebrow">Vamos conversar?</div><h2>Ideias que viram<br><em>soluções.</em></h2></div><div class="contact-list"><a href="mailto:henryque.alc@gmail.com"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg> <b>henryque.alc@gmail.com</b></a><a href="https://github.com/henrifernandez" target="_blank" rel="noreferrer"><svg class="ico" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg> <b>github.com/henrifernandez</b></a><a href="https://www.linkedin.com/in/enzo-henrique-fernandes" target="_blank" rel="noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.44-2.14 2.94v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg> <b>linkedin.com/in/enzo-henrique-fernandes</b></a><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> <b>Guarulhos, SP</b></span></div></div><div class="copyright"><span>© 2026 Enzo Henrique Fernandes</span><span>Desenvolvimento · Dados · IA · Automação</span></div></div></footer>
-<script type="module">
-const FALLBACK_SELECTOR = '.reveal, .reveal-group > *, .code .line, .hero .eyebrow, .hero h1, .hero .hero-copy, .hero .actions .btn, .hero-card';
-function showEverything() {
-  document.querySelectorAll(FALLBACK_SELECTOR).forEach(el => { el.style.opacity = 1; el.style.width = 'auto'; });
-}
-
-const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* ---- tela de carregamento: só na primeira visita da sessão, nunca trava o site ---- */
-(function initLoader() {
-  const loader = document.getElementById('siteLoader');
-  if (!loader) return;
-  try {
-    const seen = sessionStorage.getItem('eh_visited');
-    if (reduced || seen) { loader.remove(); return; }
-    sessionStorage.setItem('eh_visited', '1');
-  } catch (e) { loader.remove(); return; }
-  window.addEventListener('load', () => {
-    setTimeout(() => {
-      loader.classList.add('hide');
-      setTimeout(() => loader.remove(), 650);
-    }, 650);
-  });
-})();
-
-/* ---- barra de progresso de leitura: independe da lib de animação ---- */
-(function initScrollProgress() {
-  const bar = document.getElementById('scrollProgress');
-  if (!bar) return;
-  const update = () => {
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    bar.style.width = (docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0) + '%';
-  };
-  window.addEventListener('scroll', update, { passive: true });
-  update();
-})();
-
-/* ---- item ativo no menu conforme a seção visível: baseado na posição de scroll, sempre correto ---- */
-(function initScrollSpy() {
-  const navLinks = Array.from(document.querySelectorAll('.navlinks a'));
-  if (!navLinks.length) return;
-  const map = navLinks.map(link => ({ link, target: document.querySelector(link.getAttribute('href')) })).filter(m => m.target);
-  if (!map.length) return;
-  const offset = 110; // logo abaixo do menu fixo
-  const update = () => {
-    let current = map[0];
-    map.forEach(m => { if (m.target.getBoundingClientRect().top - offset <= 0) current = m; });
-    const idx = map.indexOf(current);
-    const rect = current.target.getBoundingClientRect();
-    if (rect.bottom - offset <= 0 && idx < map.length - 1) current = map[idx + 1];
-    navLinks.forEach(l => l.classList.toggle('active', l === current.link));
-  };
-  window.addEventListener('scroll', update, { passive: true });
-  update();
-})();
-
-/* ---- (1) efeito de digitação no bloco de código: JS puro, roda mesmo sem a lib externa ---- */
-(function initTyping() {
-  const lines = document.querySelectorAll('.code .line');
-  if (!lines.length) return;
-  lines.forEach(line => line.style.setProperty('--chars', line.textContent.replace(/\u00a0/g, ' ').length));
-  if (reduced) { lines.forEach(l => l.classList.add('typed')); return; }
-  window.addEventListener('load', () => {
-    lines.forEach((line, i) => setTimeout(() => line.classList.add('typing'), 900 + i * 480));
-  });
-  setTimeout(() => lines.forEach(l => l.classList.add('typed')), 6000); // rede de segurança
-})();
-
-/* ---- (2) ícones se desenhando: JS puro + CSS, roda mesmo sem a lib externa ---- */
-(function initIconDraw() {
-  const icons = document.querySelectorAll('.skill-card .icon svg');
-  if (!icons.length) return;
-  icons.forEach((svg, i) => svg.style.setProperty('--icon-i', i));
-  if (reduced || !('IntersectionObserver' in window)) { icons.forEach(svg => svg.classList.add('drawn')); return; }
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('drawn');
-      obs.unobserve(entry.target);
-    });
-  }, { rootMargin: '-10% 0px -10% 0px' });
-  icons.forEach(svg => obs.observe(svg));
-  setTimeout(() => icons.forEach(svg => svg.classList.add('drawn')), 4200); // rede de segurança
-})();
-
-/* ---- (5) botões magnéticos: JS puro, roda mesmo sem a lib externa ---- */
-(function initMagneticButtons() {
-  if (reduced) return;
-  document.querySelectorAll('.btn').forEach(btn => {
-    btn.addEventListener('mousemove', e => {
-      const rect = btn.getBoundingClientRect();
-      const relX = (e.clientX - rect.left - rect.width / 2) * 0.25;
-      const relY = (e.clientY - rect.top - rect.height / 2) * 0.35 - 3;
-      btn.style.transform = `translate(${relX}px, ${relY}px)`;
-    });
-    btn.addEventListener('mouseleave', () => { btn.style.transform = 'translate(0,0)'; });
-  });
-})();
-
-if (reduced) {
-  // Respect the person's OS setting: skip straight to the end state, no motion at all.
-  showEverything();
-} else {
-  runMotion().catch(() => {
-    // CDN unreachable or any other failure: never leave content stuck invisible.
-    showEverything();
-  });
-}
-
-async function runMotion() {
-  const { animate, inView, stagger } = await import("https://cdn.jsdelivr.net/npm/motion@11.16.4/+esm");
-
-  /* ---- one orchestrated moment: the hero load-in ---- */
-  animate('.hero .eyebrow', { opacity: [0, 1], y: [10, 0] }, { duration: .5, easing: 'ease-out' });
-  animate('.hero h1', { opacity: [0, 1], y: [22, 0] }, { duration: .7, delay: .12, easing: [.16, 1, .3, 1] });
-  animate('.hero .hero-copy', { opacity: [0, 1], y: [14, 0] }, { duration: .6, delay: .3, easing: 'ease-out' });
-  animate('.hero .actions .btn', { opacity: [0, 1], y: [14, 0] }, { duration: .5, delay: stagger(.08, { start: .42 }), easing: 'ease-out' });
-  animate('.hero-card', { opacity: [0, 1], y: [24, 0] }, { duration: .8, delay: .2, easing: [.16, 1, .3, 1] });
-
-  /* ---- rotating headline word, as a clean crossfade ---- */
-  document.querySelectorAll('.cycle').forEach(el => {
-    const items = (el.dataset.items || '').split('|').filter(Boolean);
-    if (items.length < 2) return;
-    let i = 0;
-    setInterval(() => {
-      animate(el, { opacity: [1, 0] }, { duration: .3 }).finished.then(() => {
-        i = (i + 1) % items.length;
-        el.textContent = items[i];
-        animate(el, { opacity: [0, 1] }, { duration: .35 });
-      });
-    }, 3800);
-  });
-
-  /* ---- consistent scroll reveal, same language throughout the page ---- */
-  inView('.reveal', ({ target }) => {
-    try {
-      animate(target, { opacity: [0, 1], y: [22, 0] }, { duration: .7, easing: [.16, 1, .3, 1] });
-    } catch (e) { target.style.opacity = 1; }
-  }, { margin: '-10% 0px -10% 0px' });
-
-  inView('.reveal-group', ({ target }) => {
-    try {
-      animate(Array.from(target.children), { opacity: [0, 1], y: [16, 0] }, { duration: .55, delay: stagger(.07), easing: 'ease-out' });
-    } catch (e) { Array.from(target.children).forEach(el => el.style.opacity = 1); }
-  }, { margin: '-10% 0px -10% 0px' });
-
-  /* ---- language bars fill once, in view ---- */
-  inView('.bar', ({ target }) => {
-    const fill = target.querySelector('span');
-    const finalWidth = fill.style.width;
-    try {
-      fill.style.width = '0%';
-      requestAnimationFrame(() => animate(fill, { width: [0, finalWidth] }, { duration: .9, easing: [.16, 1, .3, 1] }));
-    } catch (e) { fill.style.width = finalWidth; }
-  }, { margin: '-10% 0px -10% 0px' });
-
-  /* ---- feedback de hover nos cards ---- */
-  document.querySelectorAll('.skill-card, .edu-card, .language').forEach(card => {
-    card.addEventListener('mouseenter', () => animate(card, { y: -5 }, { duration: .3, easing: [.16, 1, .3, 1] }));
-    card.addEventListener('mouseleave', () => animate(card, { y: 0 }, { duration: .3, easing: [.16, 1, .3, 1] }));
-  });
-  document.querySelectorAll('.skill-card .icon').forEach(icon => {
-    icon.parentElement.addEventListener('mouseenter', () => animate(icon, { scale: [1, 1.12], rotate: [0, -6] }, { duration: .35, easing: [.16, 1, .3, 1] }));
-    icon.parentElement.addEventListener('mouseleave', () => animate(icon, { scale: 1, rotate: 0 }, { duration: .3, easing: [.16, 1, .3, 1] }));
-  });
-
-  /* ---- cursor-tracking spotlight glow on cards ---- */
-  document.querySelectorAll('.hero-card, .skill-card, .edu-card, .language').forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
-      card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
-    });
-  });
-
-  /* ---- parallax sutil no hero-card ao rolar a página ---- */
-  const heroCard = document.querySelector('.hero-card');
-  if (heroCard) {
-    let ticking = false;
-    window.addEventListener('scroll', () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        const offset = Math.min(window.scrollY * 0.08, 60);
-        heroCard.style.transform = `translateY(${offset}px)`;
-        ticking = false;
-      });
-    }, { passive: true });
-  }
-}
-</script>
-</body></html>
+<script src="dados/jogos.js"></script><script src="js/motor.js"></script><script src="js/site.js"></script><script src="js/movimento.js"></script><script src="js/lab-contas.js"></script><script src="js/laboratorio.js"></script><script src="js/aspen.js"></script><script src="js/xadrez.js"></script>
+</body>
+</html>
