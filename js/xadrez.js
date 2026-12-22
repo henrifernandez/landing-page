@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var d = document, M = window.Motor, tab = d.getElementById('tab'), diz = d.getElementById('x-diz'), log = d.getElementById('x-log'), dica = d.getElementById('x-dica'), PROF = 4, DAMA = 9;
-  var L = ['', '', 'C', 'B', 'T', 'D', 'R'], NOME = ['', 'peão', 'cavalo', 'bispo', 'torre', 'dama', 'rei'], fens = [M.INI], casas = {}, sel = null, ult = null, heat = null, pv = [], pensando = false, id = 0, fim = false;
+  var L = ['', '', 'C', 'B', 'T', 'D', 'R'], ORD = [0, 0, 1, 2, 3, 4, 5], NOME = ['', 'peão', 'cavalo', 'bispo', 'torre', 'dama', 'rei'], fens = [M.INI], casas = {}, sel = null, ult = null, heat = null, pv = [], pensando = false, id = 0, fim = false;
   for (var r = 7; r >= 0; r--) for (var c = 0; c < 8; c++) (function (q) { var b = d.createElement('button'); b.type = 'button'; if ((q >> 4) + (q & 7) & 1) b.className = 'c'; b.dataset.b = b.className; b.appendChild(d.createElement('i')); b.appendChild(d.createElement('em')); b.addEventListener('click', function () { toque(q); }); tab.appendChild(b); casas[q] = b; })(r * 16 + c);
   var setas = d.createElementNS('http://www.w3.org/2000/svg', 'svg'); setas.setAttribute('viewBox', '0 0 80 80'); setas.setAttribute('class', 'setas'); setas.setAttribute('aria-hidden', 'true'); tab.appendChild(setas);
   function atual() { return fens[fens.length - 1]; }
@@ -14,21 +14,27 @@
   function pintar() {
     M.fen(atual()); var leg = sel === null ? [] : M.legais().filter(function (m) { return (m & 127) === sel; }), mx = heat ? Math.max.apply(null, heat) : 0, xq = M.xeque();
     Object.keys(casas).forEach(function (k) {
-      var q = +k, b = casas[q], p = M.em(q), t = Math.abs(p), v = M.peca(q, DAMA * 100) / 100, sv = b.querySelector('svg'), pode = leg.some(function (m) { return (m >> 7 & 127) === q; });
+      var q = +k, b = casas[q], p = M.em(q), t = Math.abs(p), v = M.peca(q, DAMA * 100) / 100, sv = b.querySelector('.pc'), pode = leg.some(function (m) { return (m >> 7 & 127) === q; });
       b.className = b.dataset.b + (p > 0 ? ' br' : p < 0 ? ' pr' : '') + (ult && ult.indexOf(q) >= 0 ? ' ult' : '') + (sel === q ? ' pega' : '') + (pode ? ' pode' + (p ? ' tem' : '') : '') + (xq && t === 6 && (p > 0) === (M.vez() > 0) ? ' xq' : '');
-      if (sv && b.dataset.p != p) { sv.remove(); sv = null; } if (p && !sv) { b.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="' + window.PECAS[t] + '"/></svg>'); } b.dataset.p = p;
-      b.children[p ? 2 : 1].textContent = !p ? '' : t === 6 ? 'rei' : v.toFixed(1).replace('.', ',').replace('-', '−'); b.querySelector('i').style.opacity = heat && mx ? (Math.pow(heat[q] / mx, .6) * .62).toFixed(2) : 0;
+      if (!sv) { sv = d.createElement('span'); sv.className = 'pc'; sv.setAttribute('aria-hidden', 'true'); b.insertBefore(sv, b.firstChild); } sv.hidden = !p; if (p) sv.style.backgroundPosition = (ORD[t] * 20) + '% ' + (p > 0 ? 0 : 100) + '%'; b.dataset.p = p;
+      b.querySelector('em').textContent = !p ? '' : t === 6 ? 'rei' : v.toFixed(1).replace('.', ',').replace('-', '−'); b.querySelector('i').style.opacity = heat && mx ? (Math.pow(heat[q] / mx, .6) * .62).toFixed(2) : 0;
       b.setAttribute('aria-label', M.nome(q) + (p ? ', ' + NOME[t] + (p > 0 ? ' branco' : ' preto') : ', vazia') + (pode ? ', pode ir' : ''));
     });
     setas.innerHTML = pv.slice(0, 1).map(function (m) { var a = m & 127, z = m >> 7 & 127, x1 = (a & 7) * 10 + 5, y1 = 75 - (a >> 4) * 10, x2 = (z & 7) * 10 + 5, y2 = 75 - (z >> 4) * 10, h = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / h, uy = (y2 - y1) / h, ex = x2 - ux * 3.6, ey = y2 - uy * 3.6; return '<path d="M' + (x1 + ux * 3.6) + ' ' + (y1 + uy * 3.6) + 'L' + ex + ' ' + ey + '"/><polygon points="' + (x2 - ux) + ',' + (y2 - uy) + ' ' + (ex - uy * 1.8) + ',' + (ey + ux * 1.8) + ' ' + (ex + uy * 1.8) + ',' + (ey - ux * 1.8) + '"/>'; }).join('');
   }
+  // a peça desliza da origem até o destino; no roque, a torre vai junto
+  function deslizar(de, pa) {
+    if (!casas[pa].animate || matchMedia('(prefers-reduced-motion:reduce)').matches) return; var sv = casas[pa].querySelector('.pc'), l = casas[pa].offsetWidth, x = ((de & 7) - (pa & 7)) * l, y = ((pa >> 4) - (de >> 4)) * l, b = casas[pa]; b.style.zIndex = 5;
+    sv.animate([{ transform: 'translate(' + x + 'px,' + y + 'px)' }, { transform: 'translate(' + x / 2 + 'px,' + (y / 2 - l * .16) + 'px)' }, { transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.3,0,.2,1)' }).onfinish = function () { b.style.zIndex = ''; };
+  }
+  function animar() { var de = ult[0], pa = ult[1]; deslizar(de, pa); M.fen(atual()); if (Math.abs(M.em(pa)) === 6 && Math.abs(pa - de) === 2) deslizar(pa > de ? pa + 1 : pa - 2, pa > de ? pa - 1 : pa + 1); }
   function acabou() {
     M.fen(atual()); if (!M.legais().length) { diz.textContent = M.xeque() ? (M.vez() < 0 ? 'Xeque-mate. Você ganhou do código.' : 'Xeque-mate. Desta vez o código ganhou.') : 'Empate por afogamento.'; return true; }
     var pos = atual().split(' ').slice(0, 4).join(' '); if (M.parado() || fens.filter(function (f) { return f.split(' ').slice(0, 4).join(' ') === pos; }).length > 2) { diz.textContent = 'Empate.'; return true; } return false;
   }
   function jogar(m) { M.fen(atual()); var s = san(m); M.fazer(m); fens.push(M.escrever()); ult = [m & 127, m >> 7 & 127]; sel = null; fim = acabou(); return s; }
   function toque(q) {
-    if (pensando || fim) return; M.fen(atual()); if (sel !== null) { var m = M.legais().filter(function (x) { return (x & 127) === sel && (x >> 7 & 127) === q; })[0]; if (m) { pv = []; var s = jogar(m); pintar(); if (!fim) responder(s); return; } }
+    if (pensando || fim) return; M.fen(atual()); if (sel !== null) { var m = M.legais().filter(function (x) { return (x & 127) === sel && (x >> 7 & 127) === q; })[0]; if (m) { pv = []; var s = jogar(m); pintar(); animar(); if (!fim) responder(s); return; } }
     if (M.em(q) > 0) { sel = sel === q ? null : q; if (!M.legais().some(function (x) { return (x & 127) === sel; }) && sel !== null) diz.textContent = 'Essa peça não tem para onde ir agora.'; else diz.textContent = sel === null ? 'Sua vez.' : 'Agora escolha a casa.'; } else { sel = null; diz.textContent = 'Você joga de brancas. Toque numa peça branca.'; } pintar();
   }
 
@@ -40,7 +46,7 @@
     function chegou(r) {
       var falta = 450 - (performance.now() - t0); if (falta > 0) return setTimeout(function () { chegou(r); }, falta); if (meu !== id) return; pensando = false; heat = r.calor; var s = jogar(r.lance), n = Math.abs(r.nota) < 5 ? 0 : r.nota / 100, esp = '';
       pv = r.pv.slice(1, 2); M.fen(atual()); if (pv.length) esp = san(pv[0]); if (!fim) diz.textContent = 'Ele jogou ' + s + (M.xeque() ? ', xeque' : '') + '. Sua vez.';
-      var p = d.createElement('p'); function parte(t, x) { var e = d.createElement(t); e.textContent = x; p.appendChild(e); } parte('b', Math.floor(fens.length / 2) + '. ' + seu + ' ' + s); parte('span', '\n' + r.nos.toLocaleString('pt-BR') + ' posições em ' + r.ms + ' ms. ' + (Math.abs(r.nota) > 29000 ? 'Viu um mate.' : 'Conta ' + (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toFixed(1).replace('.', ',') + (n > .4 ? ', acha que você está melhor.' : n < -.4 ? ', acha que está ganhando.' : ', acha que está igual.')) + (esp ? ' Espera ' + esp + '.' : '')); p.style.whiteSpace = 'pre-wrap'; log.insertBefore(p, log.firstChild); log.scrollTop = 0; pintar();
+      var p = d.createElement('p'); function parte(t, x) { var e = d.createElement(t); e.textContent = x; p.appendChild(e); } parte('b', Math.floor(fens.length / 2) + '. ' + seu + ' ' + s); parte('span', '\n' + r.nos.toLocaleString('pt-BR') + ' posições em ' + r.ms + ' ms. ' + (Math.abs(r.nota) > 29000 ? 'Viu um mate.' : 'Conta ' + (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toFixed(1).replace('.', ',') + (n > .4 ? ', acha que você está melhor.' : n < -.4 ? ', acha que está ganhando.' : ', acha que está igual.')) + (esp ? ' Espera ' + esp + '.' : '')); p.style.whiteSpace = 'pre-wrap'; log.insertBefore(p, log.firstChild); log.scrollTop = 0; pintar(); animar();
     }
     if (W) { espera[meu] = chegou; W.postMessage({ id: meu, fen: atual(), prof: PROF, dama: DAMA * 100 }); } else aqui(chegou);
   }

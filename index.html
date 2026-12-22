@@ -14,18 +14,18 @@
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-<a class="pular" href="#aspen">Pular para os projetos</a>
+<a class="pular" href="#projetos">Pular para os projetos</a>
 <header class="topo"><div class="larg">
   <a class="marca" href="#inicio">Enzo Henrique</a>
-  <nav aria-label="Principal"><a href="#aspen">Aspen Core</a><a href="#projetos">Projetos</a><a href="#formacao">Formação</a><a href="#xadrez">Xadrez</a><a href="#contato">Contato</a></nav>
+  <nav aria-label="Principal"><a href="#sobre">Sobre</a><a href="#projetos">Projetos</a><a href="#xadrez">Xadrez</a><a href="#contato">Contato</a></nav>
 </div></header>
 
 <main>
 <section class="abre larg" id="inicio">
   <div class="abre-texto">
     <h1>Enzo Henrique Fernandes</h1>
-    <p>Estudante de Desenvolvimento de Sistemas, com foco em IA, dados e automação. Aprendo construindo, errando e anotando o que descobri.</p>
-    <div class="acoes"><a class="botao cheio" href="#aspen">Ver projetos</a><a class="botao" href="#contato">Entrar em contato</a></div>
+    <p>Estudante de Desenvolvimento de Sistemas, com foco em IA, dados e automação. Gosto de construir do banco de dados até a tela e de entender como as coisas funcionam por dentro.</p>
+    <div class="acoes"><a class="botao cheio" href="#projetos">Ver projetos</a><a class="botao" href="#contato">Entrar em contato</a></div>
   </div>
   <div class="janela terminal" id="terminal">
     <div class="barra"><i class="vivo-ponto"></i><i></i><i></i><span>direction.ts</span></div>
@@ -40,71 +40,68 @@
   </div>
 </section>
 
-<section class="aspen" id="aspen">
-  <div class="larg">
-    <header class="asp-abre">
-      <div><h2><img src="midia/escudo.png" width="64" height="64" alt="">Aspen Core</h2>
-        <p class="grande">Meu maior projeto é uma chave física que prova que é você, para a senha deixar de ser a única barreira.</p></div>
-      <p>A Aspen Core é uma empresa em estágio de protótipo, criada em equipe na ETEC, e também o meu TCC. Sou CTO e cuido do back-end, que inclui servidor, banco de dados e testes. O sistema controla a Aspen Key e tem site, aplicativo e painel de administração.</p>
-    </header>
-
-    <div class="prova janela" id="prova">
-      <div class="cena" id="cena-chave"><p class="oculto">Modelo 3D da Aspen Key, um bastão preto com conector USB-C, faixa de luz azul e anel de chaveiro, ao lado de um notebook.</p></div>
-      <div class="painel">
-        <div class="barra"><i class="vivo-ponto"></i><i></i><i></i><span>site-de-teste</span></div>
-        <h3 id="pv-titulo">Entre com a chave</h3>
-        <p class="leitura" id="pv-diz" role="status">Conecte a Aspen Key no computador para começar.</p>
-        <div class="acoes" id="pv-acoes"><button type="button" class="botao cheio" id="pv-ir">Conectar a chave</button></div>
-        <ol class="troca" id="troca">
-          <li id="tr-desafio"><span>Desafio do site</span><code>aguardando</code></li>
-          <li id="tr-assina"><span>Assinatura da chave</span><code>aguardando</code></li>
-          <li id="tr-confere"><span>Conferência</span><code>aguardando</code></li>
-        </ol>
-        <div class="golpes" id="golpes" hidden>
-          <p>Agora tente enganar o site.</p>
-          <button type="button" data-g="repetir">Repetir a assinatura de antes</button>
-          <button type="button" data-g="falso">Pedir por um site falso</button>
-          <button type="button" data-g="outra">Usar outra chave</button>
-        </div>
-      </div>
-    </div>
-    <p class="nota">A assinatura é calculada de verdade no seu navegador, com ECDSA P-256, o mesmo algoritmo do protótipo. Na chave, a parte secreta fica dentro de um chip e há um PIN antes do toque. O desenho mostra a ideia final e ainda pode mudar.</p>
-
-    <div class="hoje">
-      <div class="texto"><h3>O protótipo de hoje</h3>
-        <p>Antes do bastão pronto existe a bancada. Ela já entra num site de teste por USB, seguindo o padrão FIDO2, e o chip de segurança faz a assinatura.</p>
-        <div class="pecas" id="pecas" role="group" aria-label="Peças da bancada"></div>
-        <p class="leitura" id="peca-diz" role="status">Gire a bancada ou escolha uma peça.</p>
-        <p class="links"><button type="button" id="ver-foto" aria-pressed="false">Ver a foto real</button><a href="https://aspen-site.pages.dev">Abrir o site do Aspen</a></p></div>
-      <div class="cena bancada" id="cena-bancada"><p class="oculto">Modelo 3D da bancada, com placa ESP32-S3, chip de segurança e leitor NFC numa protoboard.</p><img id="foto-bancada" src="midia/bancada-foto.webp" width="720" height="960" loading="lazy" alt="Foto da bancada do protótipo, com fios coloridos, leitor NFC vermelho e a placa de controle" hidden></div>
-    </div>
-
-    <div class="radar">
-      <div class="janela"><div class="barra"><i></i><i></i><i></i><span>distance.ts</span></div>
-<pre class="cod"><b class="k">const</b> RSSI_AT_1M = <b class="n">-59</b>;
-<b class="k">const</b> PATH_LOSS_EXPONENT = <b class="n">2.5</b>;
-
-<b class="k">const</b> rssi = <span class="vivo num" id="t-rssi" role="slider" tabindex="0" aria-label="Força do sinal em dBm" aria-valuemin="-101" aria-valuemax="-59" aria-valuenow="-76">-76</span>;
-<b class="k">const</b> d = <b class="n">10</b> ** ((RSSI_AT_1M - rssi) /
-  (<b class="n">10</b> * PATH_LOSS_EXPONENT));
-
-<b class="c" id="rssi-diz"></b></pre>
-        <div class="result"><svg id="g-radar" viewBox="0 0 520 300" role="img" aria-label="Celular no centro e a chave a uma distância estimada"></svg></div></div>
-      <div class="texto"><h3>E se eu perder a chave?</h3>
-        <p>O aplicativo escuta a chave por Bluetooth e estima a distância pela força do sinal. Arraste a chave no desenho e veja o número mudar.</p>
-        <p>Parede, bolso e corpo atrapalham o sinal, então a conta serve para dizer perto ou longe, não para medir metros. No mapa, o app mostra um raio, nunca um ponto exato.</p>
-        <p class="tec">React Native, TypeScript, 95 testes automáticos</p></div>
-    </div>
-
-    <div class="duas onde">
-      <div><h3>Já funciona</h3><ul><li>Site em produção</li><li>App testado em um celular Android</li><li>Chave assinando com o chip de segurança</li><li>Acesso por USB em site de teste</li></ul></div>
-      <div><h3>O que falta</h3><ul><li>Encostar no celular, por NFC</li><li>Testes com usuários</li><li>Placa própria e gabinete</li><li>Certificação e uso em contas reais</li></ul></div>
-    </div>
+<section class="larg sobre" id="sobre">
+  <div class="sobre-abre"><h2>Sobre mim</h2>
+    <div><p class="grande">Estudo tecnologia todos os dias e aprendo melhor com a mão na massa, construindo, errando e anotando o que descobri.</p>
+    <p>Agora exploro o que acontece quando a IA se conecta a automações e a bancos de dados. Também me interessam ciência de dados, segurança e criptografia. Fora do código, jogo xadrez e acompanho o São Paulo FC, e os dois acabaram virando projeto.</p></div></div>
+  <div class="duas">
+  <div><h3>Formação</h3>
+    <dl class="tabela">
+      <div><dt>2024 a 2026</dt><dd>Técnico em Desenvolvimento de Sistemas<small>ETEC de Itaquaquecetuba</small></dd></div>
+      <div><dt>2025</dt><dd>Banco de Dados para Data Science<small>SENAI-SP</small></dd></div>
+      <div><dt>2025</dt><dd>Administrando Banco de Dados<small>Fundação Bradesco</small></dd></div>
+      <div><dt>2024</dt><dd>Fundamentos de TI, hardware e software<small>Fundação Bradesco</small></dd></div>
+    </dl></div>
+  <div><h3>Ferramentas</h3>
+    <dl class="tabela">
+      <div><dt>Código</dt><dd>Python, JavaScript, Java, PHP, HTML e CSS</dd></div>
+      <div><dt>Dados</dt><dd>MySQL, SQL Server, PostgreSQL, pandas</dd></div>
+      <div><dt>Automação e IA</dt><dd>n8n, conectores MCP, LM Studio</dd></div>
+      <div><dt>Processo</dt><dd>Git, GitHub, testes, Notion, Obsidian</dd></div>
+      <div><dt>Idiomas</dt><dd>Português nativo, inglês B1, espanhol B1</dd></div>
+    </dl></div>
   </div>
 </section>
 
 <section class="projetos larg" id="projetos">
-  <header class="cab"><h2>Outros projetos</h2><p>Os valores em destaque no código são para mexer. O resultado muda na hora.</p></header>
+  <header class="cab"><h2>Projetos</h2><p>Todos dão para mexer aqui mesmo. No código, os valores em destaque mudam o resultado na hora.</p></header>
+
+  <article class="asp" id="aspen">
+    <div class="asp-abre">
+      <div class="texto"><h3><img src="midia/escudo.png" width="48" height="48" alt="">Aspen Core</h3>
+        <p>O maior dos meus projetos, e também o meu TCC. É uma empresa em estágio de protótipo, criada em equipe na ETEC, em torno de uma chave física que prova que é você. Sou CTO e cuido do back-end, do banco de dados e dos testes.</p>
+        <p class="tec">Node.js, Firebase, React Native, ESP32</p>
+        <p class="links"><a href="https://aspen-site.pages.dev">Abrir o site do Aspen</a></p></div>
+      <dl class="tem">
+        <div><dt>A chave</dt><dd>Assina um desafio usando um chip de segurança. Hoje é uma bancada que já entra num site de teste por USB.</dd></div>
+        <div><dt>O site</dt><dd>Conta, planos e cadastro das chaves. Já está em produção.</dd></div>
+        <div><dt>O aplicativo</dt><dd>Encontra a chave por Bluetooth e mostra no mapa onde ela foi vista. Roda em Android.</dd></div>
+        <div><dt>O painel</dt><dd>Administração de usuários, financeiro e auditoria.</dd></div>
+      </dl>
+    </div>
+    <div class="janela palco3d" id="palco3d">
+      <div class="abas" role="group" aria-label="O que ver em 3D"><button type="button" data-aba="usar" aria-pressed="true">A chave</button><button type="button" data-aba="demo" aria-pressed="false">Como funciona</button><button type="button" data-aba="pecas" aria-pressed="false">As peças</button></div>
+      <div class="vista" data-vista="usar">
+        <div class="cena" id="cena-chave"><p class="oculto">Modelo 3D da Aspen Key ao lado de um notebook.</p></div>
+        <div class="painel"><h4 id="pv-titulo">Entre com a chave</h4>
+          <p id="pv-diz" role="status">Conecte a Aspen Key no computador para começar.</p>
+          <div class="acoes"><button type="button" class="botao cheio" id="pv-ir">Conectar a chave</button><button type="button" class="botao" id="pv-falso" hidden>Tentar por um site falso</button></div>
+          <ol class="troca"><li id="tr-desafio"><span>Desafio do site</span><code>aguardando</code></li><li id="tr-assina"><span>Assinatura da chave</span><code>aguardando</code></li><li id="tr-confere"><span>Conferência</span><code>aguardando</code></li></ol>
+          <p class="nota">A assinatura é feita de verdade no seu navegador, com o mesmo algoritmo do protótipo. O desenho mostra a ideia final e pode mudar.</p></div>
+      </div>
+      <div class="vista" data-vista="demo" hidden>
+        <div class="cena" id="cena-demo"><p class="oculto">Animação da bancada entrando num site de teste.</p></div>
+        <div class="painel"><h4 id="dm-titulo">A bancada de hoje</h4><p id="dm-diz">Carregando a animação.</p>
+          <ol class="caps" id="dm-caps"></ol><div class="acoes"><button type="button" class="botao" id="dm-pausa">Pausar</button></div>
+          <p class="nota">Animação ilustrativa. Firmware de laboratório, sem certificação FIDO e ainda sem uso em contas reais.</p></div>
+      </div>
+      <div class="vista" data-vista="pecas" hidden>
+        <div class="cena" id="cena-bancada"><p class="oculto">Modelo 3D da bancada, com placa ESP32-S3, chip de segurança e leitor NFC numa protoboard.</p><img id="foto-bancada" src="midia/bancada-foto.webp" width="720" height="960" loading="lazy" alt="Foto da bancada do protótipo, com fios coloridos, leitor NFC vermelho e a placa de controle" hidden></div>
+        <div class="painel"><h4>A bancada, peça por peça</h4><p id="peca-diz" role="status">Gire a bancada ou escolha uma peça.</p>
+          <div class="pecas" id="pecas" role="group" aria-label="Peças da bancada"></div><div class="acoes"><button type="button" class="botao" id="ver-foto" aria-pressed="false">Ver a foto real</button></div></div>
+      </div>
+    </div>
+  </article>
 
   <article class="proj" id="laboratorio">
     <div class="texto"><h3>Laboratório Vestibular</h3>
@@ -162,28 +159,10 @@ recorte[[<b class="s">"posse"</b>, <b class="s">"xg"</b>]].<b class="f">median</
   </article>
 </section>
 
-<section class="larg duas" id="formacao">
-  <div><h2>Formação</h2>
-    <dl class="tabela">
-      <div><dt>2024 a 2026</dt><dd>Técnico em Desenvolvimento de Sistemas<small>ETEC de Itaquaquecetuba</small></dd></div>
-      <div><dt>2025</dt><dd>Banco de Dados para Data Science<small>SENAI-SP</small></dd></div>
-      <div><dt>2025</dt><dd>Administrando Banco de Dados<small>Fundação Bradesco</small></dd></div>
-      <div><dt>2024</dt><dd>Fundamentos de TI, hardware e software<small>Fundação Bradesco</small></dd></div>
-    </dl></div>
-  <div><h2>Ferramentas</h2>
-    <dl class="tabela">
-      <div><dt>Código</dt><dd>Python, JavaScript, Java, PHP, HTML e CSS</dd></div>
-      <div><dt>Dados</dt><dd>MySQL, SQL Server, PostgreSQL, pandas</dd></div>
-      <div><dt>Automação e IA</dt><dd>n8n, conectores MCP, LM Studio</dd></div>
-      <div><dt>Processo</dt><dd>Git, GitHub, testes, Notion, Obsidian</dd></div>
-      <div><dt>Idiomas</dt><dd>Português nativo, inglês B1, espanhol B1</dd></div>
-    </dl></div>
-</section>
-
 <section class="larg xadrez" id="xadrez">
   <header class="cab"><h2>Xadrez, visto por um programa</h2><p>Jogo xadrez e gosto de analisar as partidas depois. Aqui a análise acontece na sua frente.</p></header>
   <div class="mesa-x">
-    <div class="tab-caixa"><div class="tab" id="tab" role="group" aria-label="Tabuleiro, você joga de brancas"></div>
+    <div class="tab-caixa"><div class="moldura"><div class="tab" id="tab" role="group" aria-label="Tabuleiro, você joga de brancas"></div></div>
       <p class="leitura" id="x-diz" role="status">Você joga de brancas. Toque numa peça.</p></div>
     <div class="janela"><div class="barra"><i class="vivo-ponto"></i><i></i><i></i><span>motor.js</span></div>
 <pre class="cod"><b class="k">const</b> profundidade = <button type="button" class="vivo n" id="x-prof">4</button>;
@@ -204,6 +183,6 @@ recorte[[<b class="s">"posse"</b>, <b class="s">"xg"</b>]].<b class="f">median</
   <footer>Enzo Henrique Fernandes, Guarulhos, SP. 2026</footer>
 </section>
 </main>
-<script src="dados/jogos.js"></script><script src="dados/pecas.js"></script><script src="js/motor.js"></script><script src="js/site.js"></script><script src="js/aspen.js"></script><script src="js/xadrez.js"></script>
+<script src="dados/jogos.js"></script><script src="js/motor.js"></script><script src="js/site.js"></script><script src="js/aspen.js"></script><script src="js/xadrez.js"></script>
 </body>
 </html>
