@@ -115,15 +115,15 @@
 
   <article class="proj" id="laboratorio">
     <div class="texto"><h3>Laboratório Vestibular</h3>
-      <p>Cada matéria vira um laboratório em que você arrasta, ajusta e vê o conceito mudar. São quatro matérias, 489 desafios, nenhuma conta obrigatória e mais de 2 mil testes automatizados.</p>
+      <p>Cada tema vira um laboratório em que você arrasta, ajusta e vê o conceito mudar. São oito matérias, 489 desafios, nenhuma conta obrigatória e mais de 2 mil testes automatizados.</p>
+      <p>Trouxe quatro experimentos para cá. O desenho é novo, mas as contas são as mesmas do site.</p>
       <p class="tec">React, TypeScript, Vite, Vitest</p>
       <p class="links"><a href="https://laboratorio-vestibular.vercel.app">Abrir o site</a><a href="https://github.com/henrifernandez/laboratorio-vestibular">Ver o código</a></p></div>
-    <div class="janela"><div class="barra"><i></i><i></i><i></i><span>parabola.ts</span></div>
-<pre class="cod"><b class="k">const</b> a = <span class="vivo num" id="t-a" role="slider" tabindex="0" aria-label="Valor de a" aria-valuemin="-2" aria-valuemax="2" aria-valuenow="0.5">0.5</span>;
-<b class="k">const</b> <b class="f">y</b> = (x: <b class="v">number</b>) =&gt; a * x ** <b class="n">2</b>;
-
-<b class="f">desenhar</b>(y);  <b class="c" id="t-a-diz"></b></pre>
-      <div class="result"><svg id="g-par" viewBox="0 0 520 240" role="img" aria-label="Parábola que muda com o valor de a"></svg></div></div>
+    <div class="janela lab">
+      <div class="lab-abas" id="lab-abas" role="group" aria-label="Escolha um experimento"><button type="button" data-exp="geo">Geografia</button><button type="button" data-exp="fis">Física</button><button type="button" data-exp="qui">Química</button><button type="button" data-exp="bio">Biologia</button></div>
+      <div class="lab-palco"><canvas id="lab-tela" role="img" aria-labelledby="lab-tit" aria-describedby="lab-diz"></canvas></div>
+      <div class="lab-pe"><div class="lab-txt"><h4 id="lab-tit"></h4><p id="lab-diz"></p></div><div class="lab-ctl" id="lab-ctl"></div></div>
+    </div>
   </article>
 
   <article class="proj" id="saopaulo">
@@ -189,6 +189,6 @@ recorte[[<b class="s">"posse"</b>, <b class="s">"xg"</b>]].<b class="f">median</
   <footer>Enzo Henrique Fernandes, Guarulhos, SP. 2026</footer>
 </section>
 </main>
-<script src="dados/jogos.js"></script><script src="js/motor.js"></script><script src="js/site.js"></script><script src="js/movimento.js"></script><script src="js/aspen.js"></script><script src="js/xadrez.js"></script>
+<script src="dados/jogos.js"></script><script src="js/motor.js"></script><script src="js/site.js"></script><script src="js/movimento.js"></script><script src="js/lab-contas.js"></script><script src="js/laboratorio.js"></script><script src="js/aspen.js"></script><script src="js/xadrez.js"></script>
 </body>
 </html>

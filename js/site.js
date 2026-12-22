@@ -24,20 +24,6 @@
     setInterval(function () { e.style.opacity = 0; setTimeout(function () { i = (i + 1) % F.length; e.textContent = F[i]; e.style.opacity = 1; }, 320); }, 3800);
   })();
 
-  /* ---------- parábola ---------- */
-  (function () {
-    var s = $('#g-par'), t = $('#t-a'), diz = $('#t-a-diz'), a = .5, X = 260, Y = 120, u = 26, i;
-    for (i = -10; i <= 10; i++) no('path', { d: 'M' + (X + i * u) + ' 0V240', 'class': 'eixo' + (i ? '' : ' z') }, s); for (i = -4; i <= 4; i++) no('path', { d: 'M0 ' + (Y + i * u) + 'H520', 'class': 'eixo' + (i ? '' : ' z') }, s);
-    var c = no('path', { 'class': 'curva' }, s); no('circle', { cx: X, cy: Y, r: 5, 'class': 'vert' }, s);
-    function por(v) {
-      a = Math.round(Math.max(-2, Math.min(2, v)) * 10) / 10 || 0; var p = ''; for (var x = -10; x <= 10; x += .1) { var y = Y - a * x * x * u; if (y > -300 && y < 540) p += (p ? 'L' : 'M') + (X + x * u).toFixed(1) + ' ' + y.toFixed(1); }
-      c.setAttribute('d', p); t.textContent = a.toFixed(1); t.setAttribute('aria-valuenow', a); diz.textContent = a === 0 ? '// vira uma reta' : a > 0 ? '// abre para cima' : '// abre para baixo';
-    }
-    var ini = null; t.addEventListener('pointerdown', function (e) { ini = [e.clientX, a]; t.setPointerCapture(e.pointerId); }); t.addEventListener('pointermove', function (e) { if (ini) por(ini[1] + (e.clientX - ini[0]) / 55); });
-    ['pointerup', 'pointercancel'].forEach(function (k) { t.addEventListener(k, function (e) { if (ini && k === 'pointerup' && Math.abs(e.clientX - ini[0]) < 4) por(a >= 2 ? -2 : a + .5); ini = null; }); });
-    t.addEventListener('keydown', function (e) { var k = { ArrowRight: .1, ArrowUp: .1, ArrowLeft: -.1, ArrowDown: -.1 }[e.key]; if (k) { e.preventDefault(); por(a + k); } }); por(.5);
-  })();
-
   /* ---------- São Paulo ---------- */
   (function () {
     var s = $('#g-sp'), J = window.JOGOS || [], t = $('#t-r'), o = $('#t-r-diz'), l = $('#sp-diz'), ord = ['V', 'E', 'D'], k = 0, sel = null, NOME = { V: 'Vitória', E: 'Empate', D: 'Derrota' }, PL = { V: 'vitórias', E: 'empates', D: 'derrotas' };
