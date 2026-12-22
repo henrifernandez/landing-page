@@ -60,8 +60,8 @@
   var sub = 'pecas', abas = $('#abas-hoje');
   function vista(v) { d.querySelectorAll('.vista').forEach(function (x) { x.hidden = x.dataset.vista !== v; }); if (abrir[v]) { var f = abrir[v]; abrir[v] = null; f(); } }
   function marca(lista, b) { d.querySelectorAll(lista).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); }
-  abas.addEventListener('click', function (e) { var v = e.target.dataset.aba; if (v) { sub = v; marca('#abas-hoje button', e.target); vista(v); } });
-  $('.versoes').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var h = b.dataset.fase === 'hoje'; marca('.versoes button', b); $('.ver-bola').style.transform = 'translateX(' + (h ? 0 : b.offsetLeft) + 'px)'; abas.hidden = !h; vista(h ? sub : 'usar'); });
+  abas.addEventListener('click', function (e) { var v = e.target.dataset.aba; if (v) { sub = v; abas.classList.toggle('dois', v === 'demo'); marca('#abas-hoje button', e.target); vista(v); } });
+  $('.versoes').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var h = b.dataset.fase === 'hoje'; marca('.versoes button', b); b.parentNode.classList.toggle('dois', !h); abas.hidden = !h; vista(h ? sub : 'usar'); });
   perto($('#palco3d'), function () { if (sub === 'pecas') vista('pecas'); });
 
   /* ---------- a bancada ---------- */
@@ -73,17 +73,17 @@
       ['esp32-usb', 'Conector', 'USB-C', 'Liga o protótipo ao computador, por um cabo.', 'Vira a ponta de metal do bastão, sem cabo.'],
       ['nfc', 'Leitor NFC', 'PN532', 'Serve para usar encostando no celular. Está montado, mas ainda não entrou em uso.', 'Permite usar a chave no celular, por aproximação.'],
       ['protoboard', 'Base de testes', 'Protoboard', 'A placa branca com furos. Segura tudo e deixa trocar uma peça sem soldar.', 'Some. Ela só existe para testar.']];
-    var caixa = $('#pecas'), nome = $('#peca-nome'), diz = $('#peca-diz'), foto = $('#foto-bancada'), bf = $('#ver-foto'), pinos = $('#pinos'), V = null, atual = null;
+    var caixa = $('#pecas'), nome = $('#peca-nome'), chip = $('#peca-chip'), padrao = $('#peca-diz').textContent, titulo = nome.textContent, diz = $('#peca-diz'), foto = $('#foto-bancada'), bf = $('#ver-foto'), pinos = $('#pinos'), V = null, atual = null;
     PE.forEach(function (p, i) {
-      var b = d.createElement('button'), n = d.createElement('b'), s = d.createElement('span'), m = d.createElement('small'), k = d.createElement('i'); b.type = 'button'; n.textContent = i + 1; s.textContent = p[1]; m.textContent = p[2]; s.appendChild(m); b.appendChild(n); b.appendChild(s); b.dataset.id = p[0]; b.setAttribute('aria-pressed', 'false'); caixa.appendChild(b);
+      var b = d.createElement('button'), n = d.createElement('b'), s = d.createElement('span'), k = d.createElement('i'), f = d.createElement('i'); b.type = 'button'; n.textContent = i + 1; s.textContent = p[1]; f.className = 'foto-p'; f.style.backgroundPosition = i * 20 + '% 0'; b.appendChild(n); b.appendChild(f); b.appendChild(s); b.dataset.id = p[0]; b.setAttribute('aria-pressed', 'false'); caixa.appendChild(b);
       k.textContent = i + 1; k.dataset.id = p[0]; k.addEventListener('click', function () { ver(p[0] === atual ? null : p[0]); }); pinos.appendChild(k);
     });
     function ver(id) {
       var p = PE.filter(function (x) { return x[0] === id; })[0]; atual = p ? id : null; [caixa, pinos].forEach(function (c) { [].forEach.call(c.children, function (b) { if (c === caixa) b.setAttribute('aria-pressed', b.dataset.id === atual); b.classList.toggle('on', b.dataset.id === atual); }); });
-      nome.textContent = p ? p[1] : 'Já funciona, em seis peças'; diz.textContent = p ? p[3] : 'Ligadas por fio, elas já entram num site de teste. Toque num número para ver o que cada uma faz e no que vira na v1.0.'; if (p) { var f = d.createElement('span'), t = d.createElement('b'); t.textContent = 'Na v1.0'; f.className = 'vira'; f.appendChild(t); f.appendChild(d.createTextNode(p[4])); diz.appendChild(f); } if (V) V.escolher(atual);
+      nome.textContent = p ? p[1] : titulo; chip.textContent = p ? p[2] : '6 peças'; diz.textContent = p ? p[3] : padrao; if (p) { var f = d.createElement('span'), t = d.createElement('b'); t.textContent = 'Na chave de bolso'; f.className = 'vira'; f.appendChild(t); f.appendChild(d.createTextNode(p[4])); diz.appendChild(f); } if (V) V.escolher(atual);
     }
     function pinar(l) { l.forEach(function (p, i) { pinos.children[i].style.transform = 'translate(' + p[0].toFixed(1) + 'px,' + p[1].toFixed(1) + 'px)'; }); }
-    function mostrar(f) { foto.hidden = !f; pinos.hidden = f; bf.setAttribute('aria-pressed', f); bf.textContent = f ? 'Ver o modelo em 3D' : 'Ver a foto real'; }
+    function mostrar(f) { foto.hidden = !f; pinos.hidden = f; bf.setAttribute('aria-pressed', f); bf.textContent = f ? 'Voltar ao 3D' : 'Ver a foto real'; }
     caixa.addEventListener('click', function (e) { var x = e.target.closest('button'), id = x && x.dataset.id; if (!id) return; if (V) mostrar(false); ver(id === atual ? null : id); });
     bf.addEventListener('click', function () { mostrar(foto.hidden); });
     abrir.pecas = function () { import('./aspen3d.js').then(function (m) { V = m.bancada($('#cena-bancada'), ver, PE.map(function (p) { return p[0]; }), pinar); if (atual) V.escolher(atual); }).catch(function () { mostrar(true); bf.hidden = true; }); };

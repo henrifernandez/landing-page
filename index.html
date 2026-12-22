@@ -83,14 +83,17 @@
       </dl>
     </div>
     <div class="janela palco3d" id="palco3d">
-      <div class="topo3d">
-      <div class="versoes" role="group" aria-label="Versão da chave"><i class="ver-bola" aria-hidden="true"></i><button type="button" data-fase="hoje" aria-pressed="true"><code>v0.1</code>Protótipo</button><span class="ver-linha" aria-hidden="true"></span><button type="button" data-fase="depois" aria-pressed="false"><code>v1.0</code>Aspen Key</button></div>
-      <div class="abas" id="abas-hoje" role="group" aria-label="O protótipo"><button type="button" data-aba="pecas" aria-pressed="true">O que tem nele</button><button type="button" data-aba="demo" aria-pressed="false">Como funciona</button></div>
+      <div class="versoes" role="group" aria-label="Qual chave ver">
+        <button type="button" data-fase="hoje" aria-pressed="true"><img src="midia/aspen-prototipo.webp" width="240" height="200" alt=""><span><b>Protótipo de bancada</b><small>Peças soltas, ligadas por fio. É com ele que eu testo.</small></span></button>
+        <button type="button" data-fase="depois" aria-pressed="false"><img src="midia/aspen-bastao.webp" width="240" height="200" alt=""><span><b>Chave de bolso</b><small>Tudo num bastão de metal. Ainda é um desenho.</small></span></button>
+        <i class="ver-luz" aria-hidden="true"></i>
       </div>
+      <div class="corpo3d">
+      <div class="abas" id="abas-hoje" role="group" aria-label="O protótipo"><button type="button" data-aba="pecas" aria-pressed="true">Conhecer as peças</button><button type="button" data-aba="demo" aria-pressed="false">Ver funcionando</button><i aria-hidden="true"></i></div>
       <div class="vista" data-vista="usar" hidden>
         <div class="cena" id="cena-chave"><p class="oculto">Modelo 3D da Aspen Key ao lado de um notebook.</p></div>
         <div class="painel"><h4 id="pv-titulo">Simule uma entrada</h4>
-          <p id="pv-diz" role="status">A versão final, ainda em desenho: tudo do protótipo dentro de um bastão de chaveiro. Conecte para testar.</p>
+          <p id="pv-diz" role="status">A ideia é levar as peças da bancada para dentro deste bastão. Conecte no notebook e entre num site de teste.</p>
           <div class="acoes"><button type="button" class="botao cheio" id="pv-ir">Conectar a chave</button><button type="button" class="botao" id="pv-falso" hidden>Testar um golpe</button></div>
           <ol class="troca"><li id="tr-desafio"><span>Desafio do site</span><code>aguardando</code></li><li id="tr-assina"><span>Assinatura da chave</span><code>aguardando</code></li><li id="tr-confere"><span>Conferência</span><code>aguardando</code></li></ol>
           <p class="nota">O bastão ainda é um desenho e pode mudar. A assinatura é real, feita agora no seu navegador com o mesmo algoritmo do protótipo.</p></div>
@@ -103,8 +106,9 @@
       </div>
       <div class="vista" data-vista="pecas">
         <div class="cena" id="cena-bancada"><p class="oculto">Modelo 3D da bancada, com placa ESP32-S3, chip de segurança e leitor NFC numa protoboard.</p><div id="pinos" aria-hidden="true"></div><button type="button" class="sobre-cena" id="ver-foto" aria-pressed="false">Ver a foto real</button><img id="foto-bancada" src="midia/bancada-foto.webp" width="720" height="960" loading="lazy" alt="Foto da bancada do protótipo, com fios coloridos, leitor NFC vermelho e a placa de controle" hidden></div>
-        <div class="painel"><h4 id="peca-nome">Já funciona, em seis peças</h4><p id="peca-diz" role="status">Ligadas por fio, elas já entram num site de teste. Toque num número para ver o que cada uma faz e no que vira na v1.0.</p>
-          <div class="pecas" id="pecas" role="group" aria-label="Peças da bancada"></div></div>
+        <div class="painel"><p class="peca-chip" id="peca-chip">6 peças</p><h4 id="peca-nome">Ainda é grande, mas já funciona</h4><p id="peca-diz" role="status">Juntas, estas peças já entram num site de teste. Toque em uma para ver o que ela faz e onde ela vai parar na chave de bolso.</p></div>
+        <div class="pecas" id="pecas" role="group" aria-label="Peças do protótipo"></div>
+      </div>
       </div>
     </div>
   </article>
