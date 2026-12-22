@@ -6,11 +6,6 @@
   function no(t, a, p, txt) { var e = d.createElementNS('http://www.w3.org/2000/svg', t); for (var k in a) e.setAttribute(k, a[k]); if (txt !== undefined) e.textContent = txt; p.appendChild(e); return e; }
   function vai(s) { $(s).scrollIntoView({ behavior: calmo ? 'auto' : 'smooth' }); }
 
-  /* ---------- menu ---------- */
-  var links = [].slice.call(d.querySelectorAll('.topo nav a')), alvos = links.map(function (a) { return $(a.getAttribute('href')); });
-  function marcar() { var i = -1; alvos.forEach(function (e, k) { if (e.getBoundingClientRect().top < innerHeight * .4) i = k; }); links.forEach(function (a, k) { a.classList.toggle('aqui', k === i); if (k === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); }
-  addEventListener('scroll', marcar, { passive: true }); marcar();
-
   /* ---------- direction.ts: digita linha por linha e troca o próximo objetivo ---------- */
   (function () {
     if (calmo) return;
@@ -66,9 +61,4 @@
     t.addEventListener('click', function () { m = m % 4 + 1; por(); }); por();
   })();
 
-  /* ---------- móveis ---------- */
-  (function () {
-    var M = [['aparador', 'nogueira', 190, 85, 'Aparador'], ['mesa', 'freijó', 220, 75, 'Mesa de jantar'], ['estante', 'nogueira', 180, 210, 'Estante'], ['escrivaninha', 'carvalho', 140, 75, 'Escrivaninha'], ['cama', 'nogueira', 160, 105, 'Cama'], ['centro', 'carvalho', 110, 35, 'Mesa de centro']], i = 0, img = $('#movel');
-    $('#t-t').addEventListener('click', function () { i = (i + 1) % M.length; var m = M[i]; this.textContent = '"' + m[0] + '"'; $('#t-w').textContent = '"' + m[1] + '"'; $('#t-c').textContent = m[2]; $('#t-h').textContent = m[3]; img.src = 'midia/' + m[0] + '.webp'; img.alt = m[4] + ' em 3D'; new Image().src = 'midia/' + M[(i + 1) % M.length][0] + '.webp'; });
-  })();
 })();

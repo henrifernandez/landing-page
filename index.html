@@ -12,18 +12,21 @@
 <link rel="preload" href="fontes/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fontes/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/movimento.css">
+<script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&"IntersectionObserver"in window&&Element.prototype.animate)document.documentElement.className="anima";setTimeout(function(){if(!window.MOVIMENTO)document.documentElement.className=""},4000)</script>
 </head>
 <body>
 <a class="pular" href="#projetos">Pular para os projetos</a>
-<header class="topo"><div class="larg">
-  <a class="marca" href="#inicio">Enzo Henrique</a>
-  <nav aria-label="Principal"><a href="#sobre">Sobre</a><a href="#projetos">Projetos</a><a href="#xadrez">Xadrez</a><a href="#contato">Contato</a></nav>
+<header class="topo" id="topo"><div class="menu">
+  <a class="marca" href="#inicio" aria-label="Enzo Henrique, voltar ao início"><b>E</b><b>H</b><b class="pt">.</b></a>
+  <nav aria-label="Principal"><i class="pilula" aria-hidden="true"></i><a href="#sobre">Sobre</a><a href="#projetos">Projetos</a><a href="#xadrez">Xadrez</a><a href="#contato">Contato</a></nav>
+  <i class="lido" aria-hidden="true"></i>
 </div></header>
 
 <main>
 <section class="abre larg" id="inicio">
   <div class="abre-texto">
-    <h1>Enzo Henrique Fernandes</h1>
+    <h1 aria-label="Enzo Henrique Fernandes"><span class="lh"><span>Enzo</span></span> <span class="lh"><span>Henrique</span></span> <span class="lh"><span>Fernandes</span></span></h1>
     <p>Estudante de Desenvolvimento de Sistemas, com foco em IA, dados e automação. Gosto de construir do banco de dados até a tela e de entender como as coisas funcionam por dentro.</p>
     <div class="acoes"><a class="botao cheio" href="#projetos">Ver projetos</a><a class="botao" href="#contato">Entrar em contato</a></div>
   </div>
@@ -44,6 +47,7 @@
   <div class="sobre-abre"><h2>Sobre mim</h2>
     <div><p class="grande">Estudo tecnologia todos os dias e aprendo melhor com a mão na massa, construindo, errando e anotando o que descobri.</p>
     <p>Agora exploro o que acontece quando a IA se conecta a automações e a bancos de dados. Também me interessam ciência de dados, segurança e criptografia. Fora do código, jogo xadrez e acompanho o São Paulo FC, e os dois acabaram virando projeto.</p></div></div>
+  <div class="teclado-caixa"><div class="teclado" id="teclado" role="group" aria-label="Teclado com o nome Henrique, para apertar"></div><p id="tecla-diz">Também gosto de Arduino e de personalizar teclado mecânico. Pode apertar as teclas, até pelo seu próprio teclado.</p></div>
   <div class="duas">
   <div><h3>Formação</h3>
     <dl class="tabela">
@@ -148,20 +152,18 @@ recorte[[<b class="s">"posse"</b>, <b class="s">"xg"</b>]].<b class="f">median</
       <div class="result"><ul class="fila" id="fila"></ul><p class="leitura" id="m-diz" role="status"></p></div></div>
   </article>
 
-  <article class="proj" id="sites">
-    <div class="texto"><h3>Sites para negócios locais</h3>
-      <p>Crio sites para pequenos negócios da Grande São Paulo. Nesta demonstração de marcenaria, o cliente monta o móvel em 3D, digita as medidas e testa numa foto da própria casa. Uso IA no processo, da ideia ao código.</p>
-      <p class="tec">JavaScript, three.js</p>
-      <p class="links"><a href="https://demo-marcenaria-zeta.vercel.app">Montar um móvel</a></p></div>
-    <div class="janela"><div class="barra"><i></i><i></i><i></i><span>pedido.js</span></div>
-<pre class="cod"><b class="k">const</b> pedido = {
-  tipo: <button type="button" class="vivo s" id="t-t">"aparador"</button>,
-  madeira: <b class="s" id="t-w">"nogueira"</b>,
-  comprimento: <b class="n" id="t-c">190</b>,
-  altura: <b class="n" id="t-h">85</b>
-};</pre>
-      <div class="result foto"><img id="movel" src="midia/aparador.webp" width="900" height="590" loading="lazy" alt="Aparador em 3D"></div></div>
+  <article class="negocios" id="sites">
+    <div class="neg-abre"><h3>Sites para negócios da Grande São Paulo</h3>
+      <p>Cada negócio ganha um site com a cara dele e uma coisa que só ele tem. Faço do primeiro rascunho à publicação, com IA no processo.</p></div>
+    <div class="vitrine">
+      <a class="site" href="https://demo-marcenaria-zeta.vercel.app" style="--cor:#FF6A2B"><span class="nav-janela"><span class="barra"><i></i><i></i><i></i><span>Marcenaria</span></span><span class="tela"><img src="midia/site-marcenaria.webp" width="960" height="2400" loading="lazy" alt="Site da marcenaria, com aparador de nogueira em 3D"></span></span>
+        <span class="site-txt"><b>Marcenaria</b><span>A pessoa monta o móvel em 3D, digita as medidas e testa numa foto da própria casa.</span><em>Abrir o site</em></span></a>
+      <a class="site" href="https://demo-advocacia-steel.vercel.app" style="--cor:#E3A24A"><span class="nav-janela"><span class="barra"><i></i><i></i><i></i><span>Advocacia</span></span><span class="tela"><img src="midia/site-advocacia.webp" width="960" height="2400" loading="lazy" alt="Site do escritório de advocacia, com a estátua da Justiça em 3D"></span></span>
+        <span class="site-txt"><b>Escritório de advocacia</b><span>A estátua da Justiça se vira para quem chega, e uma triagem curta leva a conversa para o WhatsApp.</span><em>Abrir o site</em></span></a>
+    </div>
+    <p class="nota">Os dois são demonstrações, com nomes, preços e contatos fictícios.</p>
   </article>
+
 </section>
 
 <section class="larg xadrez" id="xadrez">
@@ -184,10 +186,10 @@ recorte[[<b class="s">"posse"</b>, <b class="s">"xg"</b>]].<b class="f">median</
 
 <section class="larg contato" id="contato">
   <h2>Vamos conversar</h2>
-  <ul><li><span>E-mail</span><a href="mailto:henryque.alc@gmail.com">henryque.alc@gmail.com</a></li><li><span>GitHub</span><a href="https://github.com/henrifernandez">henrifernandez</a></li><li><span>LinkedIn</span><a href="https://www.linkedin.com/in/enzo-henrique-fernandes">enzo-henrique-fernandes</a></li></ul>
+  <ul><li><span>E-mail</span><a class="ir" href="mailto:henryque.alc@gmail.com">henryque.alc@gmail.com</a></li><li><span>GitHub</span><a class="ir" href="https://github.com/henrifernandez">henrifernandez</a></li><li><span>LinkedIn</span><a class="ir" href="https://www.linkedin.com/in/enzo-henrique-fernandes">enzo-henrique-fernandes</a></li></ul>
   <footer>Enzo Henrique Fernandes, Guarulhos, SP. 2026</footer>
 </section>
 </main>
-<script src="dados/jogos.js"></script><script src="js/motor.js"></script><script src="js/site.js"></script><script src="js/aspen.js"></script><script src="js/xadrez.js"></script>
+<script src="dados/jogos.js"></script><script src="js/motor.js"></script><script src="js/site.js"></script><script src="js/movimento.js"></script><script src="js/aspen.js"></script><script src="js/xadrez.js"></script>
 </body>
 </html>
