@@ -1,5 +1,5 @@
 /* tabuleiro.js: a partida em 3D. Uma casa mede 1. As peças são geradas aqui, sem modelos externos.
-   window.Tabuleiro = { ir(meioLance), camera({giro, altura, dist, casa, dx, dy}), jogar(fn), virarFim() } */
+   window.Tabuleiro = { pular(n), ir(n), camera({...}), vez(sim, fn), mate(), aoMudar(fn) } */
 (function () {
   'use strict';
   if (!window.THREE || !window.PARTIDA) return;
@@ -17,8 +17,8 @@
   // estúdio que só existe no reflexo
   (function () {
     var e = new THREE.Scene(), pm = new THREE.PMREMGenerator(R);
-    e.add(new THREE.Mesh(new THREE.BoxGeometry(60, 40, 60), new THREE.MeshBasicMaterial({ color: 0x3a0508, side: THREE.BackSide })));
-    [[0, 18, 0, 26, 1, 16, 9, 0xffffff], [-28, 6, 4, 1, 22, 9, 8, 0xffffff], [28, 4, -6, 1, 20, 5, 5, 0xffe0dc], [0, 2, 28, 18, 5, 1, 1.4, 0xffffff]].forEach(function (c) {
+    e.add(new THREE.Mesh(new THREE.BoxGeometry(60, 40, 60), new THREE.MeshBasicMaterial({ color: 0x0a1326, side: THREE.BackSide })));
+    [[0, 18, 0, 26, 1, 16, 7, 0xe6eeff], [-28, 6, 4, 1, 22, 9, 8, 0xffffff], [28, 4, -6, 1, 20, 5, 5, 0xffe0dc], [0, 2, 28, 18, 5, 1, 1.4, 0xffffff]].forEach(function (c) {
       var m = new THREE.Mesh(new THREE.BoxGeometry(c[3], c[4], c[5]), new THREE.MeshBasicMaterial({ color: new THREE.Color(c[7]).multiplyScalar(c[6]) })); m.position.set(c[0], c[1], c[2]); e.add(m);
     });
     cena.environment = pm.fromScene(e, 0.02).texture; pm.dispose();
@@ -27,7 +27,7 @@
   cena.add(sol, sol.target, new THREE.AmbientLight(0xffffff, 0.12));
 
   function fis(c, r, cc) { return new THREE.MeshPhysicalMaterial({ color: new THREE.Color(c).convertSRGBToLinear(), roughness: r, clearcoat: cc, clearcoatRoughness: 0.18, envMapIntensity: 0.62 }); }
-  var branca = fis('#f3efe8', 0.42, 0.45), preta = fis('#17120f', 0.34, 0.7), cBranca = fis('#e9e3da', 0.6, 0.15), cPreta = fis('#1a1513', 0.5, 0.3), borda = fis('#0f0b0a', 0.4, 0.5), sinal = fis('#c0000f', 0.62, 0);
+  var branca = fis('#d3def2', 0.42, 0.4), preta = fis('#16233f', 0.34, 0.65), cBranca = fis('#8ea3c8', 0.62, 0.12), cPreta = fis('#1a2744', 0.55, 0.25), borda = fis('#0d1527', 0.45, 0.45), sinal = fis('#2f6bff', 0.6, 0);
 
   /* ---------- tabuleiro ---------- */
   var mesa = new THREE.Group(); cena.add(mesa); var casas = {}; cPreta.envMapIntensity = 0.22; sinal.envMapIntensity = 0.12; cBranca.envMapIntensity = 0.45;
@@ -102,10 +102,10 @@
   function medir() { var b = palco.getBoundingClientRect(); if (!b.width) return; larg = b.width; alt = b.height; R.setPixelRatio(Math.min(devicePixelRatio || 1, larg < 700 ? 1.75 : 2)); R.setSize(larg, alt, false); cam.aspect = larg / alt; cam.updateProjectionMatrix(); pedir(); }
   function quadro() {
     pend = false; if (!larg) return; var h0 = performance.now(), dt = Math.min(0.25, (h0 - antes) / 1000) || 0.016, mexe = false, f = calmo ? 1 : 1 - Math.exp(-dt * 4.8); antes = h0;
-    var d = Math.min(alvo, teto) - agora; if (Math.abs(d) > 0.002) { agora += calmo ? d : Math.sign(d) * Math.min(Math.abs(d), Math.min(Math.abs(d) * 6.6 + 0.24, 8.5) * dt); if (Math.abs(Math.min(alvo, teto) - agora) < 0.006) agora = Math.min(alvo, teto); mexe = true; }
+    var d = Math.min(alvo, teto) - agora; if (Math.abs(d) > 0.002) { agora += calmo ? d : Math.sign(d) * Math.min(Math.abs(d), Math.min(Math.abs(d) * 6 + 0.3, 2.1) * dt); if (Math.abs(Math.min(alvo, teto) - agora) < 0.006) agora = Math.min(alvo, teto); mexe = true; }
     if (caiu && queda < 1) { queda = calmo ? 1 : Math.min(1, queda + dt * 1.7); mexe = true; }
     for (var k in K) { var e = C[k] - K[k]; if (Math.abs(e) > 0.0008) { K[k] += e * f; mexe = true; } else K[k] = C[k]; }
-    dispor(agora); var dist = K.dist * Math.max(1, 1.28 / cam.aspect), h = Math.sin(K.altura) * dist, r = Math.cos(K.altura) * dist;
+    dispor(agora); var dist = K.dist * Math.max(1, 1.2 / cam.aspect), h = Math.sin(K.altura) * dist, r = Math.cos(K.altura) * dist;
     cam.position.set(K.x + Math.sin(K.giro) * r, h, K.z + Math.cos(K.giro) * r); cam.lookAt(K.x, 0.25, K.z);
     cam.setViewOffset(larg, alt, -K.dx * larg, -K.dy * alt, larg, alt); R.render(cena, cam);
     if (mudou) mudou(agora); if (mexe) pedir();
@@ -129,9 +129,10 @@
   new ResizeObserver(medir).observe(palco); medir();
   window.Tabuleiro = {
     naTela: function (n) { var q = casa(n), v = new THREE.Vector3(q.x, 0.05, q.z).project(cam), b = tela.getBoundingClientRect(); return [b.left + (v.x + 1) / 2 * b.width, b.top + (1 - v.y) / 2 * b.height]; },
+    pular: function (t) { alvo = agora = t; caiu = 0; queda = 0; teto = N - 1; escolhida = false; pedir(); },
     ir: function (t) { alvo = caiu ? N : Math.max(0, Math.min(N - 1, t)); if (caiu && t < N - 2) { caiu = 0; queda = 0; teto = N - 1; alvo = t; } pedir(); },
     camera: function (n) { for (var k in n) if (k in C) C[k] = n[k]; if (n.casa) { var q = casa(n.casa); C.x = q.x * 0.55; C.z = q.z * 0.55; } if (n.casa === '') { C.x = C.z = 0; } if (novo) { novo = false; for (k in K) K[k] = C[k]; } pedir(); },
-    vez: function (v, f) { vez = v; ouvinte = f; tela.style.pointerEvents = v ? 'auto' : 'none'; if (!v) escolhida = false; pedir(); },
+    vez: function (v, f) { vez = v; ouvinte = f; if (!v) escolhida = false; pedir(); },
     mate: mate, aoMudar: function (f) { mudou = f; }, acabou: function () { return !!caiu; }
   };
 })();

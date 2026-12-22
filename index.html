@@ -3,138 +3,157 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Enzo Henrique Fernandes</title>
-<meta name="description" content="Portfólio de Enzo Henrique Fernandes, estudante de Desenvolvimento de Sistemas. Uma partida de xadrez em que cada projeto é um lance.">
-<meta name="theme-color" content="#C8101C">
+<title>Enzo Henrique Fernandes, desenvolvimento, dados e automação</title>
+<meta name="description" content="Portfólio de Enzo Henrique Fernandes, estudante de Desenvolvimento de Sistemas com foco em IA, dados e automação.">
+<meta name="theme-color" content="#070B14">
 <meta property="og:title" content="Enzo Henrique Fernandes">
-<meta property="og:description" content="Uma partida de xadrez em que cada projeto é um lance. O último é seu.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23C8101C' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23fff' d='M8 8h8v8H8zM16 16h8v8h-8z'/%3E%3Cpath d='M16 8h8v8h-8zM8 16h8v8H8z'/%3E%3C/svg%3E">
-<link rel="preload" href="fontes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:description" content="Desenvolvimento, dados e automação. O código da página é para mexer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E1728'/%3E%3Cpath d='M8 10l6 6-6 6' fill='none' stroke='%236FA3FF' stroke-width='3'/%3E%3Cpath d='M17 22h8' stroke='%23DCE6F7' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" href="fontes/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-<a class="pular" href="#lances">Pular para os projetos</a>
-<header class="topo">
-  <a href="#inicio" class="marca">EHF</a>
-  <nav aria-label="Principal"><a href="#lances">Projetos</a><a href="#teoria">Formação</a><a href="#contato">Contato</a></nav>
-</header>
-
-<div id="palco"></div>
-<div class="material" id="material" aria-hidden="true"><i></i></div>
-<div class="placar" aria-hidden="true"><b id="saldo"></b><ol class="sumula" id="sumula"></ol></div>
+<a class="pular" href="#projetos">Pular para os projetos</a>
+<header class="topo"><div class="larg">
+  <a class="marca" href="#inicio">Enzo Henrique</a>
+  <nav aria-label="Principal"><a href="#projetos">Projetos</a><a href="#formacao">Formação</a><a href="#xadrez">Xadrez</a><a href="#contato">Contato</a></nav>
+</div></header>
 
 <main>
-  <section class="abre" id="inicio" data-meio="0" data-cam='{"giro":0.62,"altura":0.27,"dist":20,"dx":0.24,"dy":0.2,"casa":""}'>
-    <h1><span>Enzo</span> <span>Henrique</span> <span>Fernandes</span></h1>
-    <div class="abre-texto">
-      <p>Estudo Desenvolvimento de Sistemas e aprendo com a mão na massa, construindo, errando e anotando. Este portfólio é uma partida de xadrez.</p>
-      <p class="dica">Role para jogar. O último lance é seu.</p>
+<section class="abre larg" id="inicio">
+  <div class="abre-texto">
+    <h1>Enzo Henrique Fernandes</h1>
+    <p>Estudante de Desenvolvimento de Sistemas, com foco em IA, dados e automação. Aprendo construindo, errando e anotando o que descobri.</p>
+    <div class="acoes"><a class="botao cheio" href="#projetos">Ver projetos</a><a class="botao" href="#contato">Entrar em contato</a></div>
+  </div>
+  <div class="janela terminal" id="terminal">
+    <div class="barra"><i class="vivo-ponto"></i><i></i><i></i><span>direction.ts</span></div>
+    <div class="linhas">
+      <div><b class="d">const</b> <b class="k">direction</b> = {</div>
+      <div>  focus: <b class="s">"IA &amp; Automação"</b>,</div>
+      <div>  mindset: <b class="s">"build &amp; learn"</b>,</div>
+      <div>  location: <b class="s">"Guarulhos, SP"</b></div>
+      <div>};<span class="cursor" aria-hidden="true">▌</span></div>
     </div>
-  </section>
+    <div class="objetivo"><span>Próximo objetivo</span><strong id="ciclo">Transformar dados em soluções</strong></div>
+  </div>
+</section>
 
-  <section class="lance" id="teoria" data-meio="1" data-cam='{"giro":0.35,"altura":0.62,"dist":17.1,"dx":0.235,"dy":0,"casa":"e4"}'>
-    <header><span class="nota">1. e4</span><h2>Abertura</h2></header>
-    <p class="chamada">A parte que se aprende nos livros.</p>
-    <dl class="teoria">
+<section class="projetos larg" id="projetos">
+  <header class="cab"><h2>Projetos</h2><p>Os valores em destaque no código são para mexer. O resultado muda na hora.</p></header>
+
+  <article class="proj" id="laboratorio">
+    <div class="texto"><h3>Laboratório Vestibular</h3>
+      <p>Cada matéria vira um laboratório em que você arrasta, ajusta e vê o conceito mudar. São quatro matérias, 489 desafios, nenhuma conta obrigatória e mais de 2 mil testes automatizados.</p>
+      <p class="tec">React, TypeScript, Vite, Vitest</p>
+      <p class="links"><a href="https://laboratorio-vestibular.vercel.app">Abrir o site</a><a href="https://github.com/henrifernandez/laboratorio-vestibular">Ver o código</a></p></div>
+    <div class="janela"><div class="barra"><i></i><i></i><i></i><span>parabola.ts</span></div>
+<pre class="cod"><b class="k">const</b> a = <span class="vivo num" id="t-a" role="slider" tabindex="0" aria-label="Valor de a" aria-valuemin="-2" aria-valuemax="2" aria-valuenow="0.5">0.5</span>;
+<b class="k">const</b> <b class="f">y</b> = (x: <b class="v">number</b>) =&gt; a * x ** <b class="n">2</b>;
+
+<b class="f">desenhar</b>(y);  <b class="c" id="t-a-diz"></b></pre>
+      <div class="result"><svg id="g-par" viewBox="0 0 520 240" role="img" aria-label="Parábola que muda com o valor de a"></svg></div></div>
+  </article>
+
+  <article class="proj" id="saopaulo">
+    <div class="texto"><h3>Por que o São Paulo perde</h3>
+      <p>Analisei 102 jogos do Brasileirão, de 2024 a 2026. Nas derrotas o time fica mais com a bola e cria menos chance de gol. Inclui testes de hipótese, regressão logística e um painel.</p>
+      <p class="tec">Python, pandas, SciPy, scikit-learn, Streamlit</p>
+      <p class="links"><a href="https://github.com/henrifernandez/sao-paulo-analise/blob/main/RELATORIO.md">Ler o relatório</a><a href="https://github.com/henrifernandez/sao-paulo-analise">Ver o código</a></p></div>
+    <div class="janela"><div class="barra"><i></i><i></i><i></i><span>analise.py</span></div>
+<pre class="cod">recorte = jogos[jogos.resultado == <button type="button" class="vivo s" id="t-r">"D"</button>]
+recorte[[<b class="s">"posse"</b>, <b class="s">"xg"</b>]].<b class="f">median</b>()
+
+<b class="o" id="t-r-diz"></b></pre>
+      <div class="result"><svg id="g-sp" viewBox="0 0 520 300" role="img" aria-label="Posse de bola e gols esperados em 102 jogos do São Paulo"></svg><p class="leitura" id="sp-diz" role="status"></p></div></div>
+  </article>
+
+  <article class="proj" id="aspen">
+    <div class="texto"><h3>Aspen Core</h3>
+      <p>O software que controla a Aspen Key, uma chave de autenticação física. Ligada ao Aspen Network, a chave também passa a ser rastreada por Bluetooth. Cuido da parte de software, com backend, banco de dados e testes. É também o meu TCC.</p>
+      <p class="tec">Em desenvolvimento, código fechado</p></div>
+    <div class="janela" id="j-aspen"><div class="barra"><i></i><i></i><i></i><span>autenticar.ts</span></div>
+<pre class="cod"><b class="k">const</b> chave = <b class="k">await</b> leitor.<b class="f">esperar</b>();
+
+<span class="ramo" id="r-sim"><b class="k">if</b> (chave.valida) <b class="f">liberarAcesso</b>();</span>
+<span class="ramo on" id="r-nao"><b class="k">else</b> <b class="f">manterBloqueado</b>();</span></pre>
+      <div class="result chave"><button type="button" id="encostar"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle class="anel" cx="60" cy="60" r="54"/><path d="M46 60a14 14 0 1 1 27 5h23v12H84v-8H70a14 14 0 0 1-24-9z"/></svg><span>Segure para encostar a chave</span></button><p class="leitura" id="c-diz" role="status">Bloqueado. Simulação ilustrativa, nada é enviado.</p></div></div>
+  </article>
+
+  <article class="proj" id="tracker">
+    <div class="texto"><h3>Vestibular Tracker</h3>
+      <p>Acompanha simulados, erros e plano de estudo, com meta para qualquer prova. Assunto errado duas vezes entra sozinho na fila de revisão, e há sincronização opcional com o Notion.</p>
+      <p class="tec">Next.js, TypeScript, Prisma, Docker</p>
+      <p class="links"><a href="https://vestibular-tracker-open.vercel.app">Abrir a demonstração</a><a href="https://github.com/henrifernandez/vestibular-tracker-open">Ver o código</a></p></div>
+    <div class="janela"><div class="barra"><i></i><i></i><i></i><span>revisao.ts</span></div>
+<pre class="cod"><b class="k">export const</b> MIN_ERROS_REVISAO = <button type="button" class="vivo n" id="t-m">2</button>;
+
+<b class="k">const</b> fila = assuntos.<b class="f">filter</b>(
+  (a) =&gt; a.erros &gt;= MIN_ERROS_REVISAO
+);</pre>
+      <div class="result"><ul class="fila" id="fila"></ul><p class="leitura" id="m-diz" role="status"></p></div></div>
+  </article>
+
+  <article class="proj" id="sites">
+    <div class="texto"><h3>Sites para negócios locais</h3>
+      <p>Crio sites para pequenos negócios da Grande São Paulo. Nesta demonstração de marcenaria, o cliente monta o móvel em 3D, digita as medidas e testa numa foto da própria casa. Uso IA no processo, da ideia ao código.</p>
+      <p class="tec">JavaScript, three.js</p>
+      <p class="links"><a href="https://demo-marcenaria-zeta.vercel.app">Montar um móvel</a></p></div>
+    <div class="janela"><div class="barra"><i></i><i></i><i></i><span>pedido.js</span></div>
+<pre class="cod"><b class="k">const</b> pedido = {
+  tipo: <button type="button" class="vivo s" id="t-t">"aparador"</button>,
+  madeira: <b class="s" id="t-w">"nogueira"</b>,
+  comprimento: <b class="n" id="t-c">190</b>,
+  altura: <b class="n" id="t-h">85</b>
+};</pre>
+      <div class="result foto"><img id="movel" src="midia/aparador.webp" width="900" height="590" loading="lazy" alt="Aparador em 3D"></div></div>
+  </article>
+</section>
+
+<section class="larg duas" id="formacao">
+  <div><h2>Formação</h2>
+    <dl class="tabela">
       <div><dt>2024 a 2026</dt><dd>Técnico em Desenvolvimento de Sistemas<small>ETEC de Itaquaquecetuba</small></dd></div>
       <div><dt>2025</dt><dd>Banco de Dados para Data Science<small>SENAI-SP</small></dd></div>
       <div><dt>2025</dt><dd>Administrando Banco de Dados<small>Fundação Bradesco</small></dd></div>
       <div><dt>2024</dt><dd>Fundamentos de TI, hardware e software<small>Fundação Bradesco</small></dd></div>
+    </dl></div>
+  <div><h2>Ferramentas</h2>
+    <dl class="tabela">
+      <div><dt>Código</dt><dd>Python, JavaScript, Java, PHP, HTML e CSS</dd></div>
+      <div><dt>Dados</dt><dd>MySQL, SQL Server, PostgreSQL, pandas</dd></div>
+      <div><dt>Automação e IA</dt><dd>n8n, conectores MCP, LM Studio</dd></div>
+      <div><dt>Processo</dt><dd>Git, GitHub, testes, Notion, Obsidian</dd></div>
       <div><dt>Idiomas</dt><dd>Português nativo, inglês B1, espanhol B1</dd></div>
-    </dl>
-  </section>
+    </dl></div>
+</section>
 
-  <section class="lance" data-meio="11" data-cam='{"giro":-0.35,"altura":0.42,"dist":14.2,"dx":0.235,"dy":0,"casa":"d4"}'>
-    <header><span class="nota">6. Bc4</span><h2>Desenvolver<br>as peças</h2></header>
-    <p class="chamada">Tirar as ferramentas da caixa antes de atacar.</p>
-    <ul class="pecas">
-      <li><b>Código</b>Python, JavaScript, Java, PHP</li>
-      <li><b>Dados</b>MySQL, SQL Server, PostgreSQL, pandas</li>
-      <li><b>Automação e IA</b>n8n, conectores MCP, LM Studio</li>
-      <li><b>Processo</b>Git, testes, Notion, Obsidian</li>
-    </ul>
-  </section>
+<section class="larg erros" id="erros">
+  <header class="cab"><h2>O que deu errado</h2><p>Também conta como portfólio.</p></header>
+  <div class="janela"><div class="barra"><i></i><i></i><i></i><span>git log --grep=fix</span></div>
+  <ol>
+    <li><code><b class="f">fix</b>(analise): remove passes do modelo</code><p>Passes e posse mediam quase a mesma coisa, com correlação de 0,886, e distorciam os pesos.</p></li>
+    <li><code><b class="f">fix</b>(tracker): configura o banco e o build</code><p>O site travava em “Carregando”. Faltavam a variável do banco e a geração do cliente Prisma.</p></li>
+    <li><code><b class="f">fix</b>(coleta): troca a fonte dos dados</code><p>O primeiro site de estatísticas bloqueou a coleta. Hoje testo o acesso antes de escrever o resto.</p></li>
+  </ol></div>
+</section>
 
-  <section class="lance" id="lances" data-meio="13" data-cam='{"giro":-0.7,"altura":0.36,"dist":12.4,"dx":0.235,"dy":0,"casa":"b3"}'>
-    <header><span class="nota">7. Db3</span><h2>Laboratório Vestibular</h2></header>
-    <p class="chamada">Ataque duplo. O conceito se move e você entende por quê.</p>
-    <p>Cada matéria vira um laboratório para arrastar, ajustar e ver o que muda. São quatro matérias e 489 desafios, sem conta obrigatória, com mais de 2 mil testes automatizados.</p>
-    <figure class="mexe" id="parabola">
-      <svg viewBox="0 0 400 250" role="img" aria-label="Parábola que muda com o valor de a"></svg>
-      <figcaption><label for="p-a">y = <output id="p-eq">0,5</output>x²</label><input id="p-a" type="range" min="-2" max="2" step="0.1" value="0.5"></figcaption>
-      <p class="leitura" id="p-diz" role="status"></p>
-    </figure>
-    <p class="links"><a href="https://laboratorio-vestibular.vercel.app">Abrir o site</a><a href="https://github.com/henrifernandez/laboratorio-vestibular">Código</a></p>
-  </section>
+<section class="larg xadrez" id="xadrez">
+  <div class="texto"><h2>Fora do código, xadrez</h2>
+    <p>Jogo e gosto de analisar as partidas depois. Esta é de Paul Morphy, em Paris, 1858. Ele acabou de entregar a dama, e as brancas dão mate em um lance.</p>
+    <p class="leitura" id="x-diz" role="status">Toque numa peça branca e depois na casa.</p>
+    <p class="links"><button type="button" id="x-ver">Ver a solução</button><button type="button" id="x-tudo">Rever a partida</button></p>
+    <p class="lances" id="x-lances" aria-hidden="true"></p></div>
+  <div id="palco"></div>
+</section>
 
-  <section class="lance larga" data-meio="19" data-cam='{"giro":0.95,"altura":0.4,"dist":12.4,"dx":0.235,"dy":0,"casa":"b5"}'>
-    <header><span class="nota">10. Cxb5!</span><h2>Por que o São Paulo perde</h2></header>
-    <p class="chamada">Ter a bola não é ter a partida. Doeu, mas os dados são claros.</p>
-    <p>Analisei 102 jogos do Brasileirão, de 2024 a 2026. Nas derrotas o time fica mais com a bola e cria menos chance de gol. Cada ponto é um jogo.</p>
-    <figure class="mexe" id="jogos">
-      <div class="filtro" role="group" aria-label="Mostrar jogos">
-        <button type="button" data-r="" aria-pressed="true">Todos</button><button type="button" data-r="V" aria-pressed="false">Vitórias</button><button type="button" data-r="E" aria-pressed="false">Empates</button><button type="button" data-r="D" aria-pressed="false">Derrotas</button>
-      </div>
-      <svg viewBox="0 0 520 330" role="img" aria-label="Posse de bola e gols esperados em 102 jogos do São Paulo"></svg>
-      <p class="leitura" id="j-diz" role="status"></p>
-    </figure>
-    <p class="links"><a href="https://github.com/henrifernandez/sao-paulo-analise/blob/main/RELATORIO.md">Relatório</a><a href="https://github.com/henrifernandez/sao-paulo-analise">Código</a></p>
-  </section>
-
-  <section class="lance" data-meio="23" data-cam='{"giro":-0.25,"altura":0.3,"dist":10.1,"dx":0.235,"dy":0,"casa":"c1"}'>
-    <header><span class="nota">12. O-O-O</span><h2>Aspen Core</h2></header>
-    <p class="chamada">Roque. Primeiro proteger o rei.</p>
-    <p>A Aspen Core é o software que controla a Aspen Key, uma chave de autenticação física. Ligada ao Aspen Network, ela também passa a ser rastreada por Bluetooth. Faço a parte de software, com backend, banco de dados e testes. É também o meu TCC.</p>
-    <figure class="mexe chave" id="chave">
-      <button type="button" id="encostar"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle class="anel" cx="60" cy="60" r="54"/><path d="M46 60a14 14 0 1 1 27 5h23v12H84v-8H70a14 14 0 0 1-24-9z"/></svg><span>Segure para encostar a chave</span></button>
-      <p class="leitura" id="c-diz" role="status">Acesso bloqueado. Simulação, nada é enviado.</p>
-    </figure>
-  </section>
-
-  <section class="lance" data-meio="25" data-cam='{"giro":0.25,"altura":0.34,"dist":11.2,"dx":0.235,"dy":0,"casa":"d7"}'>
-    <header><span class="nota">13. Txd7!</span><h2>Vestibular Tracker</h2></header>
-    <p class="chamada">Errou o mesmo assunto duas vezes, ele entra na fila de revisão.</p>
-    <p>Acompanha simulados, erros e plano de estudo, com meta para qualquer prova. Fiz porque precisava dele.</p>
-    <a class="foto" href="https://vestibular-tracker-open.vercel.app"><img src="midia/tracker.webp" width="1280" height="1150" loading="lazy" alt="Painel do Vestibular Tracker com metas, próximas provas e simulados, em dados fictícios"></a>
-    <p class="links"><a href="https://vestibular-tracker-open.vercel.app">Abrir a demonstração</a><a href="https://github.com/henrifernandez/vestibular-tracker-open">Código</a></p>
-  </section>
-
-  <section class="lance" data-meio="27" data-cam='{"giro":-0.5,"altura":0.45,"dist":15.3,"dx":0.235,"dy":0,"casa":"d1"}'>
-    <header><span class="nota">14. Td1</span><h2>Sites para negócios locais</h2></header>
-    <p class="chamada">Todas as peças em jogo.</p>
-    <p>Crio sites para pequenos negócios da Grande São Paulo. Nesta demonstração de marcenaria, o cliente monta o móvel em 3D, digita as medidas e testa numa foto da própria casa. Uso IA no processo, da ideia ao código.</p>
-    <a class="foto" href="https://demo-marcenaria-zeta.vercel.app"><img src="midia/marcenaria.webp" width="1280" height="800" loading="lazy" alt="Mesa de jantar em 3D dentro de uma sala, no configurador da demonstração de marcenaria"></a>
-    <p class="links"><a href="https://demo-marcenaria-zeta.vercel.app">Montar um móvel</a></p>
-  </section>
-
-  <section class="lance" data-meio="30" data-cam='{"giro":0.55,"altura":0.7,"dist":15.9,"dx":0.235,"dy":0,"casa":"d6"}'>
-    <header><span class="nota">Anotações</span><h2>Lances que errei</h2></header>
-    <p class="chamada">Quem joga analisa a partida depois.</p>
-    <ol class="erros">
-      <li><b>?</b><p><strong>Medi a mesma coisa duas vezes.</strong> No modelo do São Paulo, passes e posse tinham correlação de 0,886 e distorciam os pesos. Tirei passes.</p></li>
-      <li><b>??</b><p><strong>Publiquei sem o banco.</strong> O Tracker travou em “Carregando”. Faltavam a variável do banco e um passo do build.</p></li>
-      <li><b>?!</b><p><strong>Escolhi a fonte antes de testar.</strong> O primeiro site de estatísticas bloqueou a coleta. Troquei a fonte e refiz.</p></li>
-    </ol>
-  </section>
-
-  <section class="lance final" id="final" data-meio="32" data-cam='{"giro":0.12,"altura":0.66,"dist":17.7,"dx":0.235,"dy":0,"casa":""}'>
-    <header><span class="nota">16. Db8+!!</span><h2>Entreguei<br>a dama</h2></header>
-    <p class="chamada">Agora é com você. Brancas jogam e dão mate em um lance.</p>
-    <p class="leitura" id="m-diz" role="status">Toque na peça e depois na casa.</p>
-    <p class="links"><button type="button" id="ver">Ver a solução</button></p>
-  </section>
-
-  <section class="contato" id="contato" data-meio="32" data-cam='{"giro":0.75,"altura":0.34,"dist":15.3,"dx":0.235,"dy":0,"casa":"e8"}'>
-    <h2 id="c-titulo">Sua vez</h2>
-    <p>Tem uma ideia, um projeto ou uma partida para jogar? Me escreva.</p>
-    <ul>
-      <li><a href="mailto:henryque.alc@gmail.com">henryque.alc@gmail.com</a></li>
-      <li><a href="https://github.com/henrifernandez">github.com/henrifernandez</a></li>
-      <li><a href="https://www.linkedin.com/in/enzo-henrique-fernandes">linkedin.com/in/enzo-henrique-fernandes</a></li>
-    </ul>
-    <footer>Guarulhos, SP. A partida é de Paul Morphy, na Ópera de Paris, em 1858. Os projetos são meus.</footer>
-  </section>
+<section class="larg contato" id="contato">
+  <h2>Vamos conversar</h2>
+  <ul><li><span>E-mail</span><a href="mailto:henryque.alc@gmail.com">henryque.alc@gmail.com</a></li><li><span>GitHub</span><a href="https://github.com/henrifernandez">henrifernandez</a></li><li><span>LinkedIn</span><a href="https://www.linkedin.com/in/enzo-henrique-fernandes">enzo-henrique-fernandes</a></li></ul>
+  <footer>Enzo Henrique Fernandes, Guarulhos, SP. 2026</footer>
+</section>
 </main>
-<script src="dados/partida.js"></script><script src="dados/jogos.js"></script><script src="vendor/three.min.js"></script><script src="js/tabuleiro.js"></script><script src="js/site.js"></script>
+<script src="dados/jogos.js"></script><script src="js/site.js"></script>
 </body>
 </html>
