@@ -1,4 +1,4 @@
-/* laboratorio.js: quatro experimentos do Laboratório Vestibular. As contas vêm do projeto (js/lab-contas.js); aqui fica só o desenho. */
+/* laboratorio.js: três experimentos do Laboratório Vestibular. As contas vêm do projeto (js/lab-contas.js); aqui fica só o desenho. */
 (function () {
   'use strict';
   var d = document, L = window.LAB, cv = d.getElementById('lab-tela'); if (!cv || !L) return;
@@ -23,43 +23,6 @@
   function grad(y0, y1, cores) { var g = c.createLinearGradient(0, y0, 0, y1); cores.forEach(function (k) { g.addColorStop(k[0], k[1]); }); return g; }
   function sorteio(n) { var s = Math.sin(n * 127.1 + 3.7) * 43758.5453; return s - Math.floor(s); }
   function ceu(ate) { c.fillStyle = grad(0, ate, [[0, '#070C18'], [1, '#1B2E57']]); c.fillRect(0, 0, W, H); for (var i = 0; i < 46; i++) { c.globalAlpha = .15 + .5 * sorteio(i + 9) * (.7 + .3 * Math.sin(T * 1.3 + i)); c.fillStyle = '#DCE8FF'; c.beginPath(); c.arc(sorteio(i) * W, sorteio(i + 60) * ate * .8, .5 + sorteio(i + 20) * .8, 0, TAU); c.fill(); } c.globalAlpha = 1; }
-
-  /* ---------- geografia: placas ---------- */
-  var geo = (function () {
-    var TIPO = [['colisao', 'Montanha'], ['subducao-continental', 'Vulcão'], ['rifte', 'Novo oceano']], k = 0, p = 0, alvo = 1, volta = 0, por, liga, fumo = [];
-    var F = {
-      colisao: ['Dois continentes batem de frente', ['Eles são leves demais para afundar. A crosta começa a dobrar.', 'A crosta sobe e também cresce para baixo, como uma raiz.', 'Assim nasceram montanhas como o Himalaia, quase sem vulcões.']],
-      'subducao-continental': ['A placa do mar afunda sob o continente', ['Ela é mais densa, então começa a descer.', 'Os pontos claros são terremotos, cada vez mais fundos.', 'Lá embaixo a rocha derrete e sobe. É assim nos Andes.']],
-      rifte: ['O continente está se abrindo', ['As duas metades se afastam e a crosta afina.', 'O meio afunda e vira um vale, com vulcões nas bordas.', 'O mar entra pela fenda. O leste da África está nesse caminho.']]
-    };
-    var COR = { lito: ['#33415F', '#28344F'], continental: ['#A9B6D3', '#5D6C90'], oceanica: ['#5A70A6', '#33456F'], nova: ['#7C9BE0', '#4A66A6'], magma: ['#FFB067', '#F0673A'], sedimento: ['#C6B691', '#A59470'] };
-    function poli(pts) { c.beginPath(); pts.forEach(function (q, i) { if (i) c.lineTo(q[0], q[1]); else c.moveTo(q[0], q[1]); }); }
-    return {
-      abre: function () { liga = chips(TIPO.map(function (t) { return t[1]; }), function (i) { k = i; p = 0; alvo = 1; volta = 0; fumo = []; }, true); liga(k); por = faixa('Tempo', 0, 100, 1, 0, function (v) { p = v / 100; alvo = p; }); },
-      passo: function (dt) {
-        if (calmo && !mexeu) p = alvo; if (p < alvo) p = Math.min(alvo, p + dt / 6.5); if (!mexeu && p >= 1 && (volta += dt) > 3.2) { k = (k + 1) % 3; liga(k); p = 0; volta = 0; fumo = []; }
-        por(Math.round(p * 100), p < .02 ? 'início' : 'milhões de anos'); var f = F[TIPO[k][0]]; fala(f[0], f[1][p < .34 ? 0 : p < .78 ? 1 : 2]);
-        var C = L.cenaDoLimite(TIPO[k][0], .02 + p * .98), s = Math.max(W / 640, H * .8 / 300), topo = H - 300 * s, treme = k < 2 && p < alvo ? Math.sin(T * 47) * .7 : 0;
-        ceu(topo + 110 * s);
-        c.save(); c.translate(W / 2 - (k === 1 ? 336 : 320) * s + treme, topo); c.scale(s, s);
-        c.fillStyle = grad(100, 300, [[0, '#2A1B2E'], [.55, '#5B2A2C'], [1, '#A84A2E']]); c.fillRect(-60, 100, 760, 220);
-        for (var i = 0; i < 7; i++) { var bx = 40 + i * 95 + Math.sin(T * .3 + i * 2) * 22, by = 286 + Math.sin(T * .4 + i) * 8, g = c.createRadialGradient(bx, by, 0, bx, by, 62); g.addColorStop(0, 'rgba(255,146,84,.28)'); g.addColorStop(1, 'rgba(255,146,84,0)'); c.fillStyle = g; c.fillRect(bx - 62, by - 62, 124, 124); }
-        C.formas.filter(function (f) { return f.cor !== 'agua'; }).forEach(function (f) { var k2 = COR[f.cor], ys = f.pontos.map(function (q) { return q[1]; }); poli(f.pontos); c.closePath(); c.fillStyle = grad(Math.min.apply(0, ys), Math.max.apply(0, ys), [[0, k2[0]], [1, k2[1]]]); if (f.cor === 'magma') { c.shadowColor = '#FF8A4C'; c.shadowBlur = 18; } c.fill(); c.shadowBlur = 0; });
-        // neve no alto da cordilheira
-        if (k === 0) { var m = C.formas.filter(function (f) { return f.id === 'montanha'; })[0], cr = m.pontos.slice(0, 49), n = lim((p - .35) * 1.9, 0, 1); if (n > 0) { c.save(); poli(m.pontos); c.closePath(); c.clip(); c.beginPath(); cr.forEach(function (q, i) { var y = q[1] - 2; if (i) c.lineTo(q[0], y); else c.moveTo(q[0], y); }); for (i = 48; i >= 0; i--) { var q = cr[i], fr = lim((52 - q[1]) / 34, 0, 1) * n; c.lineTo(q[0], q[1] + fr * (9 + 6 * Math.sin(i * 2.3))); } c.closePath(); c.fillStyle = '#F1F6FF'; c.fill(); c.restore(); } }
-        c.lineJoin = c.lineCap = 'round'; C.linhas.forEach(function (l) { poli(l.pontos); c.strokeStyle = l.tipo === 'dobra' ? 'rgba(20,30,58,.42)' : 'rgba(12,20,42,.75)'; c.lineWidth = l.tipo === 'dobra' ? 1.6 : 1.9; c.stroke(); });
-        C.formas.filter(function (f) { return f.cor === 'agua'; }).forEach(function (f) { poli(f.pontos); c.closePath(); c.fillStyle = 'rgba(74,142,255,.42)'; c.fill(); });
-        C.vulcoes.forEach(function (v) { c.beginPath(); c.moveTo(v.x, v.base + 2); c.quadraticCurveTo(v.x + v.w * .34, v.base - v.h * .5, v.x + v.w * .42, v.base - v.h); c.lineTo(v.x + v.w * .58, v.base - v.h); c.quadraticCurveTo(v.x + v.w * .66, v.base - v.h * .5, v.x + v.w, v.base + 2); c.closePath(); c.fillStyle = grad(v.base - v.h, v.base, [[0, '#6D7DA3'], [1, '#A2B0CE']]); c.fill(); if (!calmo && fumo.length < 46 && Math.random() < .5) fumo.push({ x: v.x + v.w / 2, y: v.base - v.h, t: 0, a: Math.random() }); });
-        c.shadowColor = '#FF8A4C'; c.shadowBlur = 12; C.camaras.forEach(function (m) { c.beginPath(); c.ellipse(m.x, m.y, m.rx, m.ry, 0, 0, TAU); c.fillStyle = '#FF9A57'; c.fill(); }); C.condutos.forEach(function (l) { poli(l); c.strokeStyle = '#FF9A57'; c.lineWidth = 3; c.stroke(); });
-        C.gotas.forEach(function (q, i) { c.beginPath(); c.arc(q[0], q[1] - (T * 9 + i * 3) % 9, 2.6, 0, TAU); c.fillStyle = '#FFA868'; c.fill(); }); c.shadowBlur = 0;
-        C.sismos.forEach(function (q, i) { var f = (T * .7 + i * .29) % 1; c.beginPath(); c.arc(q[0], q[1], 2, 0, TAU); c.fillStyle = '#FFF1D6'; c.fill(); if (calmo) return; c.beginPath(); c.arc(q[0], q[1], 2 + f * 12, 0, TAU); c.strokeStyle = 'rgba(255,241,214,' + (1 - f) * .75 + ')'; c.lineWidth = 1.2; c.stroke(); });
-        fumo = fumo.filter(function (f) { f.t += dt / 2.6; f.y -= dt * 17; f.x += dt * (5 + f.a * 9); c.beginPath(); c.arc(f.x, f.y, 2 + f.t * 10, 0, TAU); c.fillStyle = 'rgba(196,208,232,' + (1 - f.t) * .2 + ')'; if (f.t < 1) c.fill(); return f.t < 1; });
-        // setas das placas
-        var ay = 62, da = (T * 14) % 14 * (calmo ? 0 : 1), sent = k === 2 ? -1 : 1, me = Math.min(270, W / s / 2 - 26); c.strokeStyle = '#DCE8FF'; c.lineWidth = 3.2; if (p < .97) [-1, 1].forEach(function (l) { var x = (k === 1 ? 336 : 320) + l * me - l * sent * da * .5; if (k === 1 && l < 0) x += 0; for (i = 0; i < 2; i++) { var xx = x - l * sent * i * 10; c.globalAlpha = .9 - i * .4; c.beginPath(); c.moveTo(xx + l * sent * 5, ay - 7); c.lineTo(xx - l * sent * 2, ay); c.lineTo(xx + l * sent * 5, ay + 7); c.stroke(); } }); c.globalAlpha = 1;
-        c.restore(); return !calmo || p < alvo;
-      }
-    };
-  })();
 
   /* ---------- física: lançamento com alvo ---------- */
   var fis = (function () {
@@ -146,7 +109,7 @@
     return {
       abre: function () { chips(['Soltar 5 raposas', 'Tirar as raposas', 'Recomeçar'], function (i) { if (i === 0) y += 5; else if (i === 1) y = 0; else { x = 40; y = 6; hist = []; } if (calmo) hist = []; rec = 0; }); },
       passo: function (dt) {
-        var v = calmo ? 0 : dt * .62; if (calmo && !hist.length) for (var j = 0; j < 220; j++) { var q = L.passoLV(x, y, L.PARAMETROS_LV, .05); x = q[0]; y = q[1]; hist.push([x, y]); }
+        var v = calmo ? 0 : dt * .62; if (calmo && !hist.length) for (var j = 0; j < 220; j++) { var q = L.passoLV(x, y, L.PARAMETROS_LV, .05); x = Math.min(170, q[0]); y = q[1]; hist.push([x, y]); }
         for (var n = Math.ceil(v / .01), i = 0; i < n; i++) { q = L.passoLV(x, y, L.PARAMETROS_LV, v / n); x = Math.min(170, q[0]); y = q[1]; } tempo += v; if ((rec += v) > .06) { rec = 0; hist.push([x, y]); if (hist.length > 260) hist.shift(); }
         var nx = Math.round(x), ny = y < .5 ? (y > .02 ? 1 : 0) : Math.round(y); ajusta(B, Math.min(nx, 110), 0); ajusta(R, Math.min(ny, 40), 1);
         var a = hist[Math.max(0, hist.length - 8)] || [x, y], sobeX = x > a[0] + .2, sobeY = y > a[1] + .05;
@@ -166,7 +129,7 @@
   })();
 
   /* ---------- palco ---------- */
-  var EXP = { geo: geo, fis: fis, qui: qui, bio: bio };
+  var EXP = { fis: fis, qui: qui, bio: bio };
   function mede() { var r = Math.min(window.devicePixelRatio || 1, 2.5); W = palco.clientWidth; H = palco.clientHeight; cv.width = Math.round(W * r); cv.height = Math.round(H * r); c.setTransform(r, 0, 0, r, 0, 0); }
   function quadro(t) { if (!vendo || d.hidden) { rodando = false; return; } var dt = Math.min(.05, (t - antes) / 1000 || 0); antes = t; T += dt; c.lineCap = 'butt'; if (atual.passo(dt)) requestAnimationFrame(quadro); else rodando = false; }
   function acorda() { if (rodando || !vendo || !W) return; rodando = true; antes = performance.now(); requestAnimationFrame(quadro); }
@@ -178,5 +141,5 @@
   if (window.ResizeObserver) new ResizeObserver(function () { mede(); acorda(); if (!rodando && atual && W && vendo) atual.passo(0); }).observe(palco); else mede();
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { vendo = e[e.length - 1].isIntersecting; acorda(); }, { rootMargin: '80px 0px' }).observe(palco); else vendo = true;
   d.addEventListener('visibilitychange', acorda);
-  mede(); abre('geo');
+  mede(); abre('bio');
 })();
