@@ -59,16 +59,6 @@
     t.addEventListener('click', function () { k = (k + 1) % 3; por(); }); por();
   })();
 
-  /* ---------- encostar a chave ---------- */
-  (function () {
-    var b = $('#encostar'), j = $('#j-aspen'), anel = $('.anel'), u = 0, seg = false, ok = false, t0 = 0, id = 0, f = $('#c-diz');
-    function est(v) { ok = v; j.classList.toggle('ok', v); $('#r-sim').classList.toggle('on', v); $('#r-nao').classList.toggle('on', !v); b.lastElementChild.textContent = v ? 'Encostar de novo' : 'Segure para encostar a chave'; f.textContent = (v ? 'Acesso liberado' : 'Bloqueado') + '. Simulação ilustrativa, nada é enviado.'; }
-    function passo(t) { var dt = t && t0 ? Math.min(.2, (t - t0) / 1000) : .016; t0 = t || 0; u = Math.max(0, Math.min(1, u + dt * (seg ? 1.2 : -3))); anel.style.strokeDashoffset = 339.3 * (1 - u); if (u >= 1 && !ok) { seg = false; est(true); return; } if (seg || u > 0) id = requestAnimationFrame(passo); }
-    function ini() { if (ok) { u = 0; est(false); } seg = true; cancelAnimationFrame(id); passo(); } function fim() { seg = false; }
-    b.addEventListener('pointerdown', ini); ['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach(function (n) { b.addEventListener(n, fim); });
-    b.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); ini(); } }); b.addEventListener('keyup', fim); b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-  })();
-
   /* ---------- fila de revisão, com dados de exemplo ---------- */
   (function () {
     var A = [['Funções', 4], ['Genética', 3], ['Termologia', 2], ['Crase', 2], ['Óptica', 1]], t = $('#t-m'), m = 2, ul = $('#fila');
@@ -80,26 +70,5 @@
   (function () {
     var M = [['aparador', 'nogueira', 190, 85, 'Aparador'], ['mesa', 'freijó', 220, 75, 'Mesa de jantar'], ['estante', 'nogueira', 180, 210, 'Estante'], ['escrivaninha', 'carvalho', 140, 75, 'Escrivaninha'], ['cama', 'nogueira', 160, 105, 'Cama'], ['centro', 'carvalho', 110, 35, 'Mesa de centro']], i = 0, img = $('#movel');
     $('#t-t').addEventListener('click', function () { i = (i + 1) % M.length; var m = M[i]; this.textContent = '"' + m[0] + '"'; $('#t-w').textContent = '"' + m[1] + '"'; $('#t-c').textContent = m[2]; $('#t-h').textContent = m[3]; img.src = 'midia/' + m[0] + '.webp'; img.alt = m[4] + ' em 3D'; new Image().src = 'midia/' + M[(i + 1) % M.length][0] + '.webp'; });
-  })();
-
-  /* ---------- xadrez ---------- */
-  (function () {
-    var diz = $('#x-diz'), ver = $('#x-ver'), tudo = $('#x-tudo'), lances = $('#x-lances'), NOMES = { K: 'o rei', P: 'um peão', B: 'um bispo', N: 'um cavalo' }, foi = false;
-    function script(u) { return new Promise(function (ok, no) { var s = d.createElement('script'); s.src = u; s.onload = ok; s.onerror = no; d.body.appendChild(s); }); }
-    function fala(o, t) {
-      diz.textContent = { pegou: 'Torre na mão. Para onde ela vai?', soltou: 'Toque numa peça branca e depois na casa.', outra: 'Com ' + (NOMES[t] || 'essa peça') + ' não dá mate. Tente outra.', errou: 'Aí ainda não é mate. O rei preto está em e8.', mate: 'Td8, xeque-mate. Sobraram uma torre e um bispo, e foi o bastante.' }[o];
-      if (o === 'mate') ver.hidden = true;
-    }
-    function abrir() {
-      if (foi) return; foi = true;
-      script('dados/partida.js').then(function () { return script('vendor/three.min.js'); }).then(function () { return script('js/tabuleiro.js'); }).then(function () {
-        var T = window.Tabuleiro; if (!T) throw 0; var ult = -1, L = PARTIDA.lances;
-        T.camera({ giro: .34, altura: .62, dist: 21.5, dx: 0, dy: .01, casa: '' }); T.vez(true, fala); T.pular(24); T.ir(32);
-        T.aoMudar(function (t) { var n = Math.round(t); if (n === ult) return; ult = n; lances.textContent = L.slice(Math.max(0, n - 3), n).map(function (l, i) { var k = Math.max(0, n - 3) + i; return (k % 2 ? '' : k / 2 + 1 + '. ') + l[2]; }).join('  '); });
-        ver.addEventListener('click', function () { T.pular(32); T.mate(); });
-        tudo.addEventListener('click', function () { ver.hidden = false; fala('soltou'); T.pular(0); T.ir(32); });
-      }).catch(function () { d.documentElement.classList.add('sem3d'); diz.textContent = 'A resposta é torre em d8, xeque-mate.'; ver.hidden = tudo.hidden = true; });
-    }
-    if ('IntersectionObserver' in window) { var o = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { o.disconnect(); abrir(); } }, { rootMargin: '500px 0px' }); o.observe($('#palco')); } else abrir();
   })();
 })();
