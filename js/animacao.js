@@ -39,13 +39,13 @@ var CAPITULOS = [
 ].map(function (c) { return { numero: c.numero, nome: c.nome, t: visto(c.t) }; });
 
 var LEGENDAS = [
-  { a: 0, titulo: 'A bancada de hoje', texto: 'O protótipo se liga ao computador por um cabo USB-C e entra num site de teste.' },
+  { a: 0, titulo: 'O protótipo de hoje', texto: 'Ele se liga ao computador por um cabo USB-C e entra num site de teste.' },
   { a: 2.8, titulo: 'Conexão pelo USB', texto: 'Primeira forma: um cabo liga a entrada USB-C da placa ao computador e a chave é ligada.' },
   { a: 6.6, titulo: 'PIN', texto: 'O site solicita o acesso com a chave e o sistema pede o PIN.' },
   { a: 10.4, titulo: 'PIN cifrado', texto: 'O navegador envia o PIN cifrado pelo USB. A placa o decifra e o confere internamente.' },
   { a: 12.6, titulo: 'Toque físico', texto: 'Um toque no botão BOOT confirma a presença de uma pessoa.' },
   { a: 16.2, titulo: 'Assinatura', texto: 'O desafio do site chega à placa pelo USB, que o encaminha ao chip de segurança pelo I2C.', funcao: 'atecc' },
-  { a: 19.6, titulo: 'O ATECC assina', texto: 'A chave privada permanece dentro do chip. Ele assina o desafio e devolve apenas a assinatura.', funcao: 'atecc' },
+  { a: 19.6, titulo: 'O chip assina', texto: 'A chave privada permanece dentro do chip. Ele assina o desafio e devolve apenas a assinatura.', funcao: 'atecc' },
   { a: 21.8, titulo: 'A assinatura retorna', texto: 'A assinatura volta pelo I2C, passa pela placa e segue pelo USB até o site.', funcao: 'atecc' },
   { a: 24.2, titulo: 'Verificação', texto: 'O navegador valida a assinatura e cada item da resposta, na própria página.' },
   { a: 31, titulo: 'Alternativa: celular, por NFC', texto: 'Segunda forma, sem cabo: o celular abre o mesmo site e a chave é aproximada dele. A aproximação estabelece a conexão e vale como toque.', funcao: 'nfc' },

@@ -45,7 +45,7 @@
 
   /* ---------- São Paulo ---------- */
   (function () {
-    var s = $('#g-sp'), J = window.JOGOS || [], t = $('#t-r'), o = $('#t-r-diz'), l = $('#sp-diz'), ord = ['D', 'V', 'E'], k = 0, sel = null, NOME = { V: 'Vitória', E: 'Empate', D: 'Derrota' }, PL = { V: 'vitórias', E: 'empates', D: 'derrotas' };
+    var s = $('#g-sp'), J = window.JOGOS || [], t = $('#t-r'), o = $('#t-r-diz'), l = $('#sp-diz'), ord = ['V', 'E', 'D'], k = 0, sel = null, NOME = { V: 'Vitória', E: 'Empate', D: 'Derrota' }, PL = { V: 'vitórias', E: 'empates', D: 'derrotas' };
     function px(v) { return 40 + (v - 22) / 60 * 466; } function py(v) { return 254 - v / 5 * 232; }
     [30, 40, 50, 60, 70, 80].forEach(function (v) { no('path', { d: 'M' + px(v) + ' 22V254', 'class': 'eixo' }, s); no('text', { x: px(v), y: 274, 'text-anchor': 'middle' }, s, v + '%'); }); [0, 1, 2, 3, 4].forEach(function (v) { no('path', { d: 'M40 ' + py(v) + 'H506', 'class': 'eixo' + (v ? '' : ' z') }, s); no('text', { x: 30, y: py(v) + 5, 'text-anchor': 'end' }, s, v); });
     no('text', { x: 506, y: 295, 'text-anchor': 'end' }, s, 'posse de bola'); no('text', { x: 40, y: 13 }, s, 'xG, gols esperados'); var med = no('path', { 'class': 'med' }, s);

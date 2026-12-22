@@ -82,16 +82,17 @@ export function chave(host, aoTocar) {
 }
 
 /* ---------- a bancada de hoje ---------- */
-export function bancada(host, aoEscolher) {
+export function bancada(host, aoEscolher, ordem, pinar) {
   const P = palco(host, 28, [[-60, 80, 60, 120, 80, 3.4, 0xf4f7ff], [80, 40, 40, 80, 90, 1.5, 0xcfe0ff], [0, 40, -80, 120, 50, 2, 0x8fb4ff]]), { cena, cam } = P, M = montarBancada(); cena.add(M.grupo); cena.environmentIntensity = .8;
   const sol = new T.DirectionalLight(0xf2f6ff, 1.5); sol.position.set(-70, 150, 90); sol.castShadow = true; sol.shadow.mapSize.set(1024, 1024); Object.assign(sol.shadow.camera, { left: -130, right: 130, top: 130, bottom: -130, near: 20, far: 420 }); sol.shadow.normalBias = .5; cena.add(sol);
   const mesa = new T.Mesh(new T.PlaneGeometry(2000, 2000), new T.ShadowMaterial({ opacity: .5 })); mesa.rotation.x = -Math.PI / 2; mesa.receiveShadow = true; cena.add(mesa);
   const malhas = []; M.grupo.traverse(o => { if (!o.isMesh) return; const a = [].concat(o.material).map(m => { const c = m.clone(); c.userData.c = m.color.clone(); return c; }); o.material = Array.isArray(o.material) ? a : a[0]; let p = o; const ids = []; while (p && p !== M.grupo) { ids.push(p.name); p = p.parent; } malhas.push({ a, ids, k: 1 }); });
   const centro = {}, bx = new T.Box3(); Object.keys(M.partes).forEach(id => { bx.setFromObject(M.partes[id]); centro[id] = bx.getCenter(V(0, 0, 0)); });
+  const pontos = ordem.map(id => { bx.setFromObject(M.partes[id === 'esp32' ? 'esp32-modulo' : id]); const c = bx.getCenter(V(0, 0, 0)); c.y = bx.max.y + 1; if (id === 'protoboard') c.set(-14, bx.max.y, 34); return c; }), pj = V(0, 0, 0);
   let th = -.6, ph = .92, d = 400, sel = null, mexeu = false; const al = V(0, 6, 8), alvo = V(0, 6, 8), pos = V(0, 0, 0);
   P.passo = dt => {
     const m = calmo ? 1 : 1 - Math.exp(-dt * 5), larg = cam.aspect < 1.05, longe = larg ? 420 : 340, dA = sel && sel !== 'protoboard' ? longe * .52 : longe; if (!mexeu && !calmo) th += dt * .09;
-    alvo.copy(sel && sel !== 'protoboard' ? centro[sel] : V(0, 8, 6)); al.lerp(alvo, m); d += (dA - d) * m; pos.set(al.x + d * Math.sin(ph) * Math.sin(th), al.y + d * Math.cos(ph), al.z + d * Math.sin(ph) * Math.cos(th)); cam.position.copy(pos); cam.lookAt(al);
+    alvo.copy(sel && sel !== 'protoboard' ? centro[sel] : V(0, 8, 6)); al.lerp(alvo, m); d += (dA - d) * m; pos.set(al.x + d * Math.sin(ph) * Math.sin(th), al.y + d * Math.cos(ph), al.z + d * Math.sin(ph) * Math.cos(th)); cam.position.copy(pos); cam.lookAt(al); cam.updateMatrixWorld(); pinar(pontos.map(p => { pj.copy(p).project(cam); return [(pj.x + 1) / 2 * host.clientWidth, (1 - pj.y) / 2 * host.clientHeight]; }));
     let muda = false; malhas.forEach(o => { const k = !sel || o.ids.includes(sel) ? 1 : .34; if (Math.abs(k - o.k) > .004) { o.k += (k - o.k) * m; muda = true; o.a.forEach(c => c.color.copy(c.userData.c).multiplyScalar(o.k)); } });
     return muda || (!mexeu && !calmo) || Math.abs(dA - d) > .2 || al.distanceTo(alvo) > .05;
   };
@@ -102,11 +103,11 @@ export function bancada(host, aoEscolher) {
 
 /* ---------- como funciona: a animação do site do Aspen, com luz de estúdio ---------- */
 export function demonstracao(host, aoLegenda) {
-  const P = palco(host, 30, [[-90, 90, 70, 140, 70, 3.2, 0xf4f7ff], [110, 50, 60, 70, 110, 1.7, 0xbfd6ff], [0, 50, -110, 160, 50, 2.6, 0x7fa8ff], [0, 120, 0, 90, 90, 1, 0xffffff]]), { cena, cam } = P, M = montarBancada(); cena.add(M.grupo); cena.environmentIntensity = .85; cena.fog = new T.Fog(0x070b14, 620, 1500);
+  const P = palco(host, 30, [[-90, 90, 70, 140, 70, 3.2, 0xf4f7ff], [110, 50, 60, 70, 110, 1.7, 0xbfd6ff], [0, 50, -110, 160, 50, 2.6, 0x7fa8ff], [0, 120, 0, 90, 90, 1, 0xffffff]]), { cena, cam } = P, M = montarBancada(); cena.add(M.grupo); cena.environmentIntensity = .85; cena.fog = new T.Fog(0x070b14, 620, 1500); cam.near = 25; cam.far = 2600;
   const sol = new T.DirectionalLight(0xf2f6ff, 1.7), c = sol.shadow.camera; sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048); sol.shadow.normalBias = .5; sol.shadow.radius = 5; c.near = 10; cena.add(sol, sol.target);
   const mesa = new T.Mesh(new T.PlaneGeometry(3000, 3000), new T.MeshStandardMaterial({ color: 0x1b2a4a, metalness: .15, roughness: .55 })); mesa.rotation.x = -Math.PI / 2; mesa.position.y = -.1; mesa.receiveShadow = true; cena.add(mesa);
   const visor = { cena, explodirJa() {}, pedir() {}, aoRedimensionar() {}, fit2(rx, ry) { const v = Math.tan(T.MathUtils.degToRad(cam.fov / 2)); return Math.max(ry / v, rx / (v * cam.aspect)); }, palco(x, r) { sol.target.position.set(x, 0, 0); sol.position.set(x + 190, 260, 150); c.left = -r; c.right = r; c.top = r; c.bottom = -r; c.far = 760 + r; c.updateProjectionMatrix(); }, camera3d(th, ph, d, x, y, z) { cam.position.set(x + d * Math.sin(ph) * Math.sin(th), y + d * Math.cos(ph), z + d * Math.sin(ph) * Math.cos(th)); cam.lookAt(x, y, z); } };
   const A = criarAnimacao(visor, M), FIM = 27.6, caps = A.capitulos.slice(0, 5); A.ativar(); let t = 0, roda = !calmo, leg = '', cap = -1;
   P.passo = dt => { if (roda) t += dt; if (t > FIM) t = 0; A.aplicar(t); host.style.opacity = roda ? Math.min(1, t / .5, (FIM - t) / .5) : 1; const l = A.legenda(t); let k = 0; caps.forEach((x, i) => { if (t >= x.t - .05) k = i; }); if (l.titulo !== leg || k !== cap) { leg = l.titulo; cap = k; aoLegenda(l, k); } return roda; };
-  return { nomes: caps.map(x => x.nome), ir(i) { t = caps[i].t + (roda ? 0 : 1.2); P.pedir(); }, tocar(v) { roda = v; P.pedir(); }, rodando: () => roda };
+  return { nomes: caps.map(x => x.nome.replace('no ATECC', 'no chip')), ir(i) { t = caps[i].t + (roda ? 0 : 1.2); P.pedir(); }, tocar(v) { roda = v; P.pedir(); }, rodando: () => roda };
 }

@@ -12,7 +12,7 @@
     var nulo = { conectar: function () { return Promise.resolve(); }, estado: function () {}, tocar: function () {}, dados: function () { return Promise.resolve(); } }, C = nulo;
     var ir = $('#pv-ir'), tit = $('#pv-titulo'), diz = $('#pv-diz'), falso = $('#pv-falso'), minha = null, desafio = null, fase = 0, ocupado = false;
     if (!sub) { ir.disabled = true; diz.textContent = 'Seu navegador não libera a criptografia nesta página. O caminho é desafio, toque, assinatura e conferência.'; }
-    perto($('#cena-chave'), function () { import('./aspen3d.js').then(function (m) { try { C = m.chave($('#cena-chave'), toque); C.conectar(fase > 0); if (fase === 1) C.estado('espera'); } catch (e) { C = nulo; } }).catch(function () {}); });
+    abrir.usar = function () { import('./aspen3d.js').then(function (m) { try { C = m.chave($('#cena-chave'), toque); C.conectar(fase > 0); if (fase === 1) C.estado('espera'); } catch (e) { C = nulo; } }).catch(function () {}); };
     function par() { return sub.generateKey(ALG, false, ['sign', 'verify']); }
     function dados(des, origem) { var o = new TextEncoder().encode(origem), b = new Uint8Array(32 + o.length); b.set(des); b.set(o, 32); return b; }
     function linha(id, txt, cl) { var l = $(id); l.className = cl || ''; l.lastElementChild.textContent = txt; }
@@ -57,20 +57,35 @@
   })();
 
   /* ---------- abas ---------- */
-  $('.abas').addEventListener('click', function (e) {
-    var v = e.target.dataset.aba; if (!v) return; d.querySelectorAll('.abas button').forEach(function (b) { b.setAttribute('aria-pressed', b === e.target); }); d.querySelectorAll('.vista').forEach(function (x) { x.hidden = x.dataset.vista !== v; });
-    if (abrir[v]) { var f = abrir[v]; abrir[v] = null; f(); }
-  });
+  var sub = 'pecas', abas = $('#abas-hoje');
+  function vista(v) { d.querySelectorAll('.vista').forEach(function (x) { x.hidden = x.dataset.vista !== v; }); if (abrir[v]) { var f = abrir[v]; abrir[v] = null; f(); } }
+  function marca(lista, b) { d.querySelectorAll(lista).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); }
+  abas.addEventListener('click', function (e) { var v = e.target.dataset.aba; if (v) { sub = v; marca('#abas-hoje button', e.target); vista(v); } });
+  $('.fases').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var h = b.dataset.fase === 'hoje'; marca('.fases button', b); abas.hidden = !h; vista(h ? sub : 'usar'); });
+  perto($('#palco3d'), function () { if (sub === 'pecas') vista('pecas'); });
 
   /* ---------- a bancada ---------- */
   (function () {
-    var PE = [['esp32', 'Placa de controle', 'ESP32-S3. Recebe o pedido, confere o PIN, espera o toque e passa o desafio para o chip.'], ['chip-seguranca', 'Chip de segurança', 'ATECC608B. A chave privada nasce dentro dele e não sai. Entra o desafio, volta só a assinatura.'], ['esp32-botoes', 'Botão de toque', 'O botão BOOT da placa. Sem alguém apertar, a chave não assina.'], ['esp32-usb', 'USB-C', 'É por aqui que a chave fala com o computador hoje.'], ['nfc', 'Leitor NFC', 'Vai permitir encostar no celular. Está ligado na bancada, mas ainda fora do fluxo da chave.']];
-    var caixa = $('#pecas'), diz = $('#peca-diz'), foto = $('#foto-bancada'), bf = $('#ver-foto'), V = null, atual = null;
-    PE.forEach(function (p) { var b = d.createElement('button'); b.type = 'button'; b.textContent = p[1]; b.dataset.id = p[0]; b.setAttribute('aria-pressed', 'false'); caixa.appendChild(b); });
-    function ver(id) { var p = PE.filter(function (x) { return x[0] === id; })[0]; atual = p ? id : null; caixa.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.id === atual); }); diz.textContent = p ? p[2] : 'Gire a bancada ou escolha uma peça.'; if (V) V.escolher(atual); }
-    function mostrar(f) { foto.hidden = !f; bf.setAttribute('aria-pressed', f); bf.textContent = f ? 'Ver o modelo em 3D' : 'Ver a foto real'; }
-    caixa.addEventListener('click', function (e) { var id = e.target.dataset.id; if (!id) return; if (V) mostrar(false); ver(id === atual ? null : id); });
+    var PE = [
+      ['esp32', 'Placa de controle', 'ESP32-S3', 'É quem comanda. Recebe o pedido do site, confere o PIN e chama o chip.', 'Vira uma placa própria, bem menor, dentro do bastão.'],
+      ['chip-seguranca', 'Chip de segurança', 'ATECC608B', 'Guarda a parte secreta e faz a assinatura. O segredo nunca sai dele.', 'Vai para dentro do bastão, junto da placa.'],
+      ['esp32-botoes', 'Botão de toque', 'BOOT', 'Prova que tem uma pessoa ali. Sem o toque, nada é assinado.', 'O toque continua, direto no bastão.'],
+      ['esp32-usb', 'Conector', 'USB-C', 'Liga o protótipo ao computador, por um cabo.', 'Vira a ponta de metal do bastão, sem cabo.'],
+      ['nfc', 'Leitor NFC', 'PN532', 'Serve para usar encostando no celular. Está montado, mas ainda não entrou em uso.', 'Permite usar a chave no celular, por aproximação.'],
+      ['protoboard', 'Base de testes', 'Protoboard', 'A placa branca com furos. Segura tudo e deixa trocar uma peça sem soldar.', 'Some. Ela só existe para testar.']];
+    var caixa = $('#pecas'), nome = $('#peca-nome'), diz = $('#peca-diz'), foto = $('#foto-bancada'), bf = $('#ver-foto'), pinos = $('#pinos'), V = null, atual = null;
+    PE.forEach(function (p, i) {
+      var b = d.createElement('button'), n = d.createElement('b'), s = d.createElement('span'), m = d.createElement('small'), k = d.createElement('i'); b.type = 'button'; n.textContent = i + 1; s.textContent = p[1]; m.textContent = p[2]; s.appendChild(m); b.appendChild(n); b.appendChild(s); b.dataset.id = p[0]; b.setAttribute('aria-pressed', 'false'); caixa.appendChild(b);
+      k.textContent = i + 1; k.dataset.id = p[0]; k.addEventListener('click', function () { ver(p[0] === atual ? null : p[0]); }); pinos.appendChild(k);
+    });
+    function ver(id) {
+      var p = PE.filter(function (x) { return x[0] === id; })[0]; atual = p ? id : null; [caixa, pinos].forEach(function (c) { [].forEach.call(c.children, function (b) { if (c === caixa) b.setAttribute('aria-pressed', b.dataset.id === atual); b.classList.toggle('on', b.dataset.id === atual); }); });
+      nome.textContent = p ? p[1] : 'Peça por peça'; diz.textContent = p ? p[3] : 'São seis partes. Toque num número para ver o que ela faz e no que ela vira.'; if (p) { var f = d.createElement('span'), t = d.createElement('b'); t.textContent = 'Na chave pronta'; f.className = 'vira'; f.appendChild(t); f.appendChild(d.createTextNode(p[4])); diz.appendChild(f); } if (V) V.escolher(atual);
+    }
+    function pinar(l) { l.forEach(function (p, i) { pinos.children[i].style.transform = 'translate(' + p[0].toFixed(1) + 'px,' + p[1].toFixed(1) + 'px)'; }); }
+    function mostrar(f) { foto.hidden = !f; pinos.hidden = f; bf.setAttribute('aria-pressed', f); bf.textContent = f ? 'Ver o modelo em 3D' : 'Ver a foto real'; }
+    caixa.addEventListener('click', function (e) { var x = e.target.closest('button'), id = x && x.dataset.id; if (!id) return; if (V) mostrar(false); ver(id === atual ? null : id); });
     bf.addEventListener('click', function () { mostrar(foto.hidden); });
-    abrir.pecas = function () { import('./aspen3d.js').then(function (m) { V = m.bancada($('#cena-bancada'), ver); if (atual) V.escolher(atual); }).catch(function () { mostrar(true); bf.hidden = true; }); };
+    abrir.pecas = function () { import('./aspen3d.js').then(function (m) { V = m.bancada($('#cena-bancada'), ver, PE.map(function (p) { return p[0]; }), pinar); if (atual) V.escolher(atual); }).catch(function () { mostrar(true); bf.hidden = true; }); };
   })();
 })();
